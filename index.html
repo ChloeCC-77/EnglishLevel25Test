@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>剑桥英语 Test Your English · 自测与级别评定</title>
+<meta name="theme-color" content="#b21f2d">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#1c2330; --muted:#5d6779;
+  --line:#e3e7ee; --brand:#b21f2d; --brand2:#8c1622;
+  --ok:#1c8a4d; --okbg:#eaf8ef; --okline:#b8e3c8;
+  --bad:#c8362f; --badbg:#fdeceb; --badline:#f0bdb9;
+  --chip:#f1f3f7;
+  --hudh:64px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 18px 70px}
+.top h1{margin:0 0 6px;font-size:22px;line-height:1.3}
+.top p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+
+/* ---------- 选版本 ---------- */
+.choose h2{font-size:17px;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--brand)}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.vcard{display:flex;flex-direction:column;gap:6px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+  cursor:pointer;transition:.15s;text-align:left;width:100%}
+.vcard:hover{border-color:var(--brand);box-shadow:0 4px 18px rgba(178,31,45,.12);transform:translateY(-1px)}
+.vcard .vname{font-weight:700;font-size:16px}
+.vcard .vdesc{color:var(--muted);font-size:13px}
+.vcard .vwhy{margin-top:2px;font-size:12.5px;color:#555;line-height:1.55}
+.vcard .vwhy b{color:var(--brand2);font-weight:600}
+.vcard .vcount{font-size:12.5px;color:var(--brand);font-weight:600;background:#fff1f2;border-radius:999px;padding:2px 10px}
+.choose-note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6}
+.choose-note strong{color:var(--ink)}
+
+/* ---------- 进度条 ---------- */
+.hudwrap{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 0 6px;margin-bottom:10px}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hud .vtag{font-weight:700;font-size:13.5px;color:var(--brand)}
+.hud .counter{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--muted)}
+.hud .counter b{color:var(--ink);font-size:16px}
+.bar{width:100%;height:7px;border-radius:99px;background:#e8ebf1;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0a72a,#b21f2d);transition:.25s}
+.mini{margin-top:6px;font-size:13px;color:var(--muted)}
+.mini b.ok{color:var(--ok)}
+.mini b.bad{color:var(--bad)}
+
+/* ---------- 题目 ---------- */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.qno{font-weight:700;color:var(--brand);font-size:13.5px}
+.qtype{font-size:12px;color:var(--muted);background:var(--chip);border-radius:99px;padding:1px 9px}
+.stem{font-weight:600;font-size:15.5px;margin-bottom:10px;line-height:1.5}
+.stim{background:#fbf7f2;border:1px dashed #e6d6bd;border-radius:8px;padding:10px 12px;margin:8px 0 12px;font-size:13.5px}
+.stim p{margin:4px 0}
+.stim strong{color:#7a5518}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);cursor:pointer;margin:6px 0;transition:.12s;background:#fff;min-height:44px}
+.opt:hover{border-color:#c9d2e0;background:#fafbfd}
+.opt .k{font-weight:700;color:var(--muted);min-width:16px}
+.opt .oimg{max-width:190px;border-radius:6px;border:1px solid var(--line)}
+.opt .picked{background:#fff1f2;border-color:#f0c4c8}
+.opt.selected{background:#f4efe6;border-color:#8a6d4b;box-shadow:0 0 0 1px rgba(138,109,75,.22);color:#3b2f22}
+.opt.selected .k{color:#8a6d4b}
+.opt.selected:hover{background:#efe8db;border-color:#8a6d4b}
+.opt .mark{margin-left:auto;font-weight:700;font-size:13px;color:var(--ok);display:none}
+.opt .mark.show{display:inline}
+
+/* ---------- 文章 + 填空（固定文章） ---------- */
+.passage-wrap{position:sticky;top:var(--hudh);z-index:20;border:1px solid var(--line);border-radius:12px;
+  background:#f7f9fc;margin:0 0 12px;box-shadow:0 4px 14px rgba(20,30,50,.06)}
+.passage-wrap .pw-head{display:flex;align-items:center;gap:8px;padding:8px 12px 0;font-size:12.5px;
+  color:var(--muted);font-weight:600}
+.passage-wrap .pw-body{padding:8px 12px 12px;max-height:42vh;overflow:auto;font-size:13.8px}
+.passage-wrap .pw-body p{margin:6px 0}
+.passage-wrap .pw-body img{max-width:180px;border-radius:8px;margin-bottom:8px;display:block}
+.gapmark{display:inline-block;min-width:22px;text-align:center;font-weight:700;color:var(--brand);
+  background:#fff1f2;border-radius:5px;padding:0 4px;margin:0 1px}
+.pw-collapse{padding:6px 12px;font-size:12.5px;color:var(--brand);background:none;border:none;cursor:pointer;
+  border-top:1px dashed var(--line);width:100%;text-align:left}
+.pw-toggle-bar{display:none}
+
+/* ---------- 结果 ---------- */
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.result-card h2{margin:0 0 14px;font-size:19px}
+.bigline{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+.bigline .num{font-size:34px;font-weight:800;line-height:1}
+.bigline .num.ok{color:var(--ok)}
+.bigline .num.bad{color:var(--bad)}
+.bigline .num.tot{color:var(--ink)}
+.lvlbox{margin-top:16px;border-radius:12px;padding:16px 18px;
+  background:linear-gradient(135deg,#fff7f7,#fdeceb);border:1px solid #f0c9c4}
+.lvlbox .lvtag{font-size:12.5px;color:var(--muted);letter-spacing:.5px}
+.lvlbox .lvname{font-size:22px;font-weight:800;color:var(--brand2);margin:4px 0}
+.lvlbox .lvdesc{font-size:13.5px;color:#4a4450}
+.wronglist{margin-top:18px}
+.wronglist h3{font-size:15px;margin:0 0 10px}
+.wq{border:1px solid var(--badline);background:#fffafa;border-radius:10px;padding:11px 13px;margin-bottom:9px;font-size:13.5px}
+.wq .wq-t{font-weight:700;margin-bottom:3px}
+.wq .wq-a{color:var(--muted)}
+.wq .wq-a b{color:var(--bad)}
+.wq .wq-d{margin-top:5px}
+.wq .wq-descr{margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);min-height:42px}
+.btn:hover{border-color:#c2cad8}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand2)}
+footer{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.hidden{display:none}
+
+/* ---------- 全部解析折叠 ---------- */
+.alltab{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.alltab>button{width:100%;display:flex;align-items:center;gap:8px;padding:13px 16px;background:#fff;
+  border:0;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
+.alltab>button:hover{background:#fafbfd}
+.alltab .caret{margin-left:auto;transition:.2s;color:var(--muted)}
+.alltab.open .caret{transform:rotate(180deg)}
+.alltab .body{display:none;border-top:1px solid var(--line)}
+.alltab.open .body{display:block}
+.aq{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.aq:last-child{border-bottom:0}
+.aq .aq-t{font-weight:700;margin-bottom:3px}
+.aq .aq-a{color:var(--muted)}
+.aq .aq-a b{color:var(--ok)}
+.aq .aq-d{margin-top:5px}
+
+/* ---------- 手机适配 ---------- */
+@media(max-width:700px){
+  :root{--hudh:56px}
+  .vgrid{grid-template-columns:1fr}
+  .wrap{padding:18px 14px 60px}
+  .top h1{font-size:19px}
+  .q{padding:14px}
+  .stem{font-size:15px}
+  .hud .vtag{font-size:12.5px;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hud .counter{font-size:12.5px}
+  .hud .counter b{font-size:15px}
+  .passage-wrap .pw-body{max-height:38vh;font-size:13px}
+  .opt{padding:11px 12px;font-size:14.5px}
+  .bigline .num{font-size:28px}
+  .result-card{padding:16px}
+  .lvname{font-size:19px}
+  .actions .btn{flex:1}
+}
+@media(max-width:380px){
+  .hud{gap:6px}
+  .hud .vtag{max-width:44vw}
+}
+
+/* ---------- 通行码 ---------- */
+.gate{display:flex;justify-content:center;padding:18px 0 4px}
+.gate.hidden{display:none !important}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;
+  width:100%;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(30,40,60,.07)}
+.gate-lock{font-size:30px;line-height:1;margin-bottom:6px}
+.gate-card h2{margin:0 0 6px;font-size:19px}
+.gate-card p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.gate-card form{display:flex;gap:8px;flex-wrap:wrap}
+.gate-card input{flex:1 1 180px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font-size:16px;outline:none;letter-spacing:2px;text-transform:uppercase}
+.gate-card input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(178,31,45,.12)}
+.gate-card .btn{flex:0 0 auto}
+.gate-err{display:none;color:var(--bad);font-size:13px;margin-top:10px}
+.gate-err.show{display:block}
+.gate-ok{display:none;color:var(--ok);font-size:13.5px;margin-top:10px;font-weight:600}
+.gate-ok.show{display:block}
+.gate-card .gate-hint{margin:16px 0 0;font-size:12px;color:#8a94a6}
+.gate-card.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ---------- 文章吸顶块 ---------- */
+.pblock{margin-bottom:14px}
+.pblock .passage-wrap{margin-bottom:10px}
+.pblock .passage-wrap.collapsed .pw-body{display:none}
+.pblock .passage-wrap.collapsed .pw-head{border-bottom:0;padding-bottom:8px}
+.pw-head .pw-title{font-weight:700;color:var(--ink);font-size:13px}
+.pw-head .pw-tip{margin-left:auto;font-size:11.5px;color:#9aa3b2}
+.pw-collapse{display:flex;align-items:center;justify-content:center;gap:6px}
+.pw-collapse .arr{transition:.2s}
+.passage-wrap.collapsed .pw-collapse .arr{transform:rotate(180deg)}
+.pblock .q.pq{border-left:3px solid #eef1f6}
+.pblock .q.pq.locked{border-left-color:var(--line)}
+
+/* ---------- 答题解析（结果页） ---------- */
+.explain{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.explain.show{display:block}
+.explain.good{background:var(--okbg);border:1px solid var(--okline)}
+.explain.bad{background:var(--badbg);border:1px solid var(--badline)}
+.explain .ansline{font-weight:700;margin-bottom:4px}
+.explain.good .ansline{color:var(--ok)}
+.explain.bad .ansline{color:var(--bad)}
+.explain p{margin:4px 0}
+.explain .lbl{font-weight:700;color:var(--ink)}
+.explain .trap{color:#8a5a16}
+.opt.good{background:var(--okbg);border-color:var(--okline)}
+.opt.good .k{color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--badline)}
+.opt.bad .k{color:var(--bad)}
+.opt.picked{background:#fff1f2;border-color:var(--brand)}
+.opt.right-ans{border-color:var(--ok)}
+.opt .mark{display:none}
+.opt .mark.show{display:inline}
+.opt.locked{cursor:default}
+.opt.locked:hover{background:inherit;border-color:var(--line)}
+.opt.locked.selected:hover{background:#efe8db;border-color:#8a6d4b}
+.opt [class*="mark"]{margin-left:auto;font-weight:700;font-size:13px}
+.wq .wq-a b.bad{color:var(--bad)}
+.wq .wq-a b.good{color:var(--ok)}
+.alltab .aq.good{background:#fbfefc}
+.alltab .aq.bad{background:#fffbfb}
+.alltab .aq .aq-a b.good{color:var(--ok)}
+.alltab .aq .aq-a b.bad{color:var(--bad)}
+.mini .hint-tag{color:var(--brand2);font-weight:600}
+.mini .hint-pending{color:var(--muted);font-weight:600}
+.mini b.ok,.mini b.bad{font-variant-numeric:tabular-nums}
+
+@media(max-width:700px){
+  .top h1{font-size:18px}
+  .hud .vtag{flex:1 1 auto}
+  .hud .counter{flex:0 0 auto}
+  .hud #quitBtn{order:3;padding:5px 10px !important;font-size:12.5px !important}
+  .passage-wrap{position:sticky;top:var(--hudh);z-index:22}
+  .passage-wrap .pw-body{max-height:36vh}
+  .gate-card{padding:22px 18px}
+  .gate-card form{flex-direction:column}
+  .gate-card .btn{width:100%}
+  .gate-card input{font-size:16px}
+  .wq{padding:10px 12px}
+  .alltab .aq{padding:11px 12px}
+  .alltab>button{padding:12px 14px;font-size:13.5px}
+}
+@media(max-width:380px){
+  .top h1{font-size:17px}
+  .hud .counter{font-size:12px}
+  .opt{padding:10px 10px 10px 10px;font-size:14px}
+  .opt .k{min-width:14px}
+  .passage-wrap .pw-body{max-height:34vh;font-size:12.5px}
+  .bigline{gap:14px}
+  .bigline .num{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>剑桥英语 Test Your English · 自测与级别评定</h1>
+    <p>选择版本后逐题作答，作答时页面不显示对错；全部做完提交后，集中给出答对数、答错数、对应级别和错题解析。</p>
+  </div>
+
+  <!-- 0. 通行码 -->
+  <section id="gateView" class="gate">
+    <div class="gate-card">
+      <div class="gate-lock">🔒</div>
+      <h2>请输入通行码</h2>
+      <p>本页面为付费内容，输入购买后收到的通行码即可开始测试。</p>
+      <form id="gateForm" autocomplete="off">
+        <input id="gateInput" type="password" inputmode="text" placeholder="输入通行码" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <button type="submit" class="btn pri" id="gateBtn">进入测试</button>
+      </form>
+      <div class="gate-err" id="gateErr">通行码不正确，请核对后重试。</div>
+      <div class="gate-ok" id="gateOk">✓ 验证通过，正在进入…</div>
+      <p class="gate-hint">每个通行码仅对购买者有效，请勿分享给他人。遇到问题请联系购买渠道。</p>
+    </div>
+  </section>
+
+  <!-- 1. 选择版本 -->
+  <section id="chooseView" class="choose hidden">
+    <h2>第一步：选择测试版本</h2>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 2. 答题 -->
+  <section id="quizView" class="hidden">
+    <div class="hudwrap">
+      <div class="hud">
+        <span class="vtag" id="hudName"></span>
+        <span class="counter">已答 <b id="hudDone">0</b> / <span id="hudTotal">0</span></span>
+        <button class="btn" id="quitBtn" style="padding:6px 12px;font-size:13px">重新选版本</button>
+        <div class="bar" style="width:100%"><i id="hudBar"></i></div>
+      </div>
+      <div class="mini"><span id="hudHint">作答过程中不显示对错，提交后统一查看解析</span></div>
+    </div>
+    <div id="questions"></div>
+    <div class="actions" id="finishActions" style="display:none">
+      <button class="btn pri" id="finishBtn">提交并查看结果与级别</button>
+    </div>
+  </section>
+
+  <!-- 3. 结果 -->
+  <section id="resultView" class="hidden"></section>
+
+  <footer>
+    题目、正确答案与分级逻辑来自 cambridgeenglish.cn/test-your-english（四个分页）。Test Your English 不是正式考试，分数与级别“高度对应”，不能作为正式英语水平证明；题目版权归剑桥大学英语考评部所有，本页仅用于学习分析。
+  </footer>
+</div>
+
+<script>
+const DATA = {"general_english": [{"no": 1, "question": "Can I park here?", "options": ["Sorry, I did that.", "It's the same place.", "Only for half an hour."], "correct_index": 2, "correct_answer": "Only for half an hour.", "analysis": "问句在问“这里可以停车吗？”，需要给出与停车相关的回答。A 和 B 都不接停车话题，只有 C“只能停半小时”是在说明停车规则，直接回答了 Can I park here?。", "type": "情景应答", "traps": "常见错选 A：把 Sorry 当成礼貌回应，其实 Sorry, I did that 意思是“抱歉，那是我干的”，与问路/问停车无关。"}, {"no": 2, "question": "What colour will you paint the children's bedroom?", "options": ["I hope it was right.", "We can't decide.", "It wasn't very difficult."], "correct_index": 1, "correct_answer": "We can't decide.", "analysis": "“孩子的卧室要刷什么颜色？”需要回答“选了什么颜色/还没定”。B“我们还没决定”正好回应，其余两项与颜色无关。", "type": "情景应答", "traps": "易错 A：I hope it was right 是“希望那是对的”，属于评价过去的事，不回答颜色选择。"}, {"no": 3, "question": "I can't understand this email.", "options": ["Would you like some help?", "Don't you know?", "I suppose you can."], "correct_index": 0, "correct_answer": "Would you like some help?", "analysis": "“我看不懂这封邮件”是在求助，最好的回应是主动提供帮助 A“需要帮忙吗？”。", "type": "情景应答", "traps": "B“你不知道吗”带反问/不耐烦语气，不是合适的应答；C 语义不通。"}, {"no": 4, "question": "I'd like two tickets for tomorrow night.", "options": ["How much did you pay?", "Afternoon and evening.", "I'll just check for you."], "correct_index": 2, "correct_answer": "I'll just check for you.", "analysis": "在售票窗口说“我要两张明晚的票”，工作人员最自然的回应是 C“我帮您查一下”，表示去核实票务。", "type": "情景应答", "traps": "B“下午和晚上”在纠正时间，与 tomorrow night 冲突；A“你付了多少钱”是反过来提问，不合语境。"}, {"no": 5, "question": "Shall we go to the gym now?", "options": ["I'm too tired.", "It's very good.", "Not at all."], "correct_index": 0, "correct_answer": "I'm too tired.", "analysis": "“Shall we go to the gym now?”是提议一起去健身房，A“我太累了”是合理的婉拒/说明，符合提议类应答。", "type": "情景应答", "traps": "C Not at all 用来回应感谢或道歉，不接提议。"}, {"no": 6, "question": "His eyes were ...... bad that he couldn't read the number plate of the car in front.", "options": ["such", "too", "so", "very"], "correct_index": 2, "correct_answer": "so", "analysis": "so + 形容词 + that 结构表示“如此……以至于”。His eyes were so bad that… “他的视力差到看不清前车牌”。", "type": "语法", "traps": "such 后接名词（such bad eyes）；too 要用 too…to 结构（too bad to read）；very 不能与 that 搭配构成结果从句。"}, {"no": 7, "question": "The company needs to decide ...... and for all what its position is on this point.", "options": ["here", "once", "first", "finally"], "correct_index": 1, "correct_answer": "once", "analysis": "once and for all 是固定短语“一劳永逸地、彻底地”，decide once and for all 表示“彻底定下来”。", "type": "词汇/固定搭配", "traps": "first and for all / here and for all 都不是固定搭配；finally 不与 and for all 连用。"}, {"no": 8, "question": "Don't put your cup on the ...... of the table – someone will knock it off.", "options": ["outside", "edge", "boundary", "border"], "correct_index": 1, "correct_answer": "edge", "analysis": "桌子的“边缘”用 edge（桌沿）。put the cup on the edge of the table 杯子放桌沿会被碰掉。", "type": "词汇/搭配", "traps": "boundary 指抽象边界（如国界），border 指领土/国家边界，outside 是“外部”，都不指物件的沿。"}, {"no": 9, "question": "I'm sorry - I didn't ...... to disturb you.", "options": ["hope", "think", "mean", "suppose"], "correct_index": 2, "correct_answer": "mean", "analysis": "I didn't mean to disturb you 是固定表达“我不是故意打扰你的”，mean to do 表示“打算/有意做”。", "type": "词汇/搭配", "traps": "think/suppose 后接 to do 时不表示“故意”，hope 不用于此结构。"}, {"no": 10, "question": "The singer ended the concert ...... her most popular song.", "options": ["by", "with", "in", "as"], "correct_index": 1, "correct_answer": "with", "analysis": "end with sth 表示“以……结束”，The singer ended the concert with her most popular song = 用最流行的歌收尾。", "type": "介词/搭配", "traps": "end by 后接动名词（ended by singing）；end in 表示“以……结局”（结果）；end as 表身份。"}, {"no": 11, "question": "Would you mind ...... these plates a wipe before putting them in the cupboard?", "options": ["making", "doing", "getting", "giving"], "correct_index": 3, "correct_answer": "giving", "analysis": "Would you mind + doing…？“你介意……吗？”mind 后必须接动名词 giving；give these plates a wipe 也是固定搭配“把盘子擦一下”。", "type": "语法/固定句型", "traps": "mind to do 是语法错误；其余动名词与 a wipe 搭配不当。"}, {"no": 12, "question": "I was looking forward ...... at the new restaurant, but it was closed.", "options": ["to eat", "to have eaten", "to eating", "eating"], "correct_index": 2, "correct_answer": "to eating", "analysis": "look forward to + doing 表示“期待做某事”，to 是介词，后接动名词 eating。", "type": "语法/介词+动名词", "traps": "选 to eat 是误把 to 当不定式符号；to have eaten 是完成式，与语境（还没去成）不符。"}, {"no": 13, "question": "...... tired Melissa is when she gets home from work, she always makes time to say goodnight to the children.", "options": ["Whatever", "No matter how", "However much", "Although"], "correct_index": 1, "correct_answer": "No matter how", "analysis": "No matter how + 形容词 + 主语 + be… 表示“无论多么……”。No matter how tired Melissa is = 无论 Melissa 多累。", "type": "连词/句型", "traps": "Whatever 后接名词或从句；However much 后接不可数名词（much tired 不成立）；Although 后接完整分句且不与 is 倒装。"}, {"no": 14, "question": "It was only ten days ago ...... she started her new job.", "options": ["then", "since", "after", "that"], "correct_index": 3, "correct_answer": "that", "analysis": "It was … that … 是强调句型，此处强调时间 ten days ago：It was only ten days ago that she started her new job. “她开始新工作才十天”。", "type": "句型/强调", "traps": "since 要与完成时连用（It has been ten days since…）；then/after 不能构成此强调结构。"}, {"no": 15, "question": "The shop didn't have the shoes I wanted, but they've ...... a pair specially for me.", "options": ["booked", "ordered", "commanded", "asked"], "correct_index": 1, "correct_answer": "ordered", "analysis": "商店没有我要的鞋，但他们特意为我“订购”了一双——order a pair “订一双”。", "type": "词汇", "traps": "book 是预订（票/座位）；command 是命令；ask 是询问/请求，不与 a pair 搭配。"}, {"no": 16, "question": "Have you got time to discuss your work now or are you ...... to leave?", "options": ["thinking", "round", "planned", "about"], "correct_index": 3, "correct_answer": "about", "analysis": "be about to do sth 表示“正要、即将做某事”。are you about to leave? “你正要走吗？”", "type": "固定搭配", "traps": "thinking/planned 都需要接 of 或 to do 的不同结构，不能直接说 are you thinking to leave。"}, {"no": 17, "question": "She came to live here ...... a month ago.", "options": ["quite", "beyond", "already", "almost"], "correct_index": 3, "correct_answer": "almost", "analysis": "almost a month ago “差不多一个月前”，almost 修饰时间长度，表示“将近”。", "type": "副词", "traps": "quite a month 不成立；already 要用于完成时；beyond a month ago 不搭配。"}, {"no": 18, "question": "Once the plane is in the air, you can ...... your seat belts if you wish.", "options": ["undress", "unfasten", "unlock", "untie"], "correct_index": 1, "correct_answer": "unfasten", "analysis": "unfasten your seat belt 是“解开安全带”的标准说法，unfasten = 解开（扣子、带子）。", "type": "词汇/搭配", "traps": "undress 是脱衣服；unlock 是开锁；untie 是解开绳结（鞋带），都不与 seat belt 搭配。"}, {"no": 19, "question": "I left my last job because I had no ...... to travel.", "options": ["place", "position", "opportunity", "possibility"], "correct_index": 2, "correct_answer": "opportunity", "analysis": "have no opportunity to do sth “没有机会做某事”，opportunity to travel 是固定用法。", "type": "词汇/搭配", "traps": "possibility 接 of doing 或 that 从句，不说 possibility to do；place/position 不表“机会”。"}, {"no": 20, "question": "It wasn't a bad crash and ...... damage was done to my car.", "options": ["little", "small", "light", "mere"], "correct_index": 0, "correct_answer": "little", "analysis": "little damage 表示“很少的损坏”，little 修饰不可数名词且含否定意味（几乎没有）。", "type": "语法/限定词", "traps": "small/light 通常修饰可数或具体名词（a small amount of damage）；mere 是“仅仅”，语义不符。"}, {"no": 21, "question": "I'd rather you ...... to her why we can't go.", "options": ["would explain", "explained", "to explain", "will explain"], "correct_index": 1, "correct_answer": "explained", "analysis": "I'd rather + 主语 + 过去式（虚拟语气），表示“我宁愿你……”。I'd rather you explained… = 我宁愿你解释一下。", "type": "语法/虚拟语气", "traps": "would rather 后接从句用过去式，不用 would explain/will explain；to explain 不能作从句谓语。"}, {"no": 22, "question": "Before making a decision, the leader considered all ...... of the argument.", "options": ["sides", "features", "perspectives", "shades"], "correct_index": 0, "correct_answer": "sides", "analysis": "consider all sides of the argument “考虑争论的所有方面”，sides of an argument 是固定表达。", "type": "词汇/搭配", "traps": "perspectives 通常说 from different perspectives；features/shades 不与 argument 搭配。"}, {"no": 23, "question": "This new printer is recommended as being ...... reliable.", "options": ["greatly", "highly", "strongly", "readily"], "correct_index": 1, "correct_answer": "highly", "analysis": "highly reliable 是固定搭配“非常可靠”，highly 常与评价性形容词连用（highly recommended）。", "type": "副词/搭配", "traps": "greatly 多修饰动词/分词；strongly 多与动词连用（strongly recommend）；readily 是“容易地、乐意地”。"}, {"no": 24, "question": "When I realised I had dropped my gloves, I decided to ...... my steps.", "options": ["retrace", "regress", "resume", "return"], "correct_index": 0, "correct_answer": "retrace", "analysis": "retrace one's steps 是固定搭配“原路返回、沿原路折回”。丢掉手套后决定 retrace my steps 回去找。", "type": "词汇", "traps": "return 需接 to；resume 是“继续”；regress 是“倒退”，不接 steps。"}, {"no": 25, "question": "Anne's house is somewhere in the ...... of the railway station.", "options": ["region", "quarter", "vicinity", "district"], "correct_index": 2, "correct_answer": "vicinity", "analysis": "in the vicinity of “在……附近”，是固定短语，等于 near。", "type": "词汇/搭配", "traps": "region 指较大区域（地区）；quarter 指城市街区；district 指行政区，都不与 in the … of the station 这种“附近”表达对应。"}], "for_schools": [{"no": 1, "question": "Could you tell me your surname?", "options": ["Would you like me to spell it?", "Do you like my family name?", "How do I say that?"], "correct_index": 0, "correct_answer": "Would you like me to spell it?", "analysis": "对方问“能告诉我您的姓吗？”，最合适的接续是 A“要不要我拼一下？”，因为姓氏常需要拼写确认。", "type": "情景应答", "traps": "B“你喜欢我的姓吗”答非所问；C“那怎么说”是询问说法，不合语境。"}, {"no": 2, "question": "This plant looks dead.", "options": ["It's in the garden.", "It only needs some water.", "It's sleeping."], "correct_index": 1, "correct_answer": "It only needs some water.", "analysis": "“这植物看起来死了。”B“它只是需要点水”是对植物状态的合理判断。", "type": "情景应答", "traps": "A“它在花园里”答非所问；C“它在睡觉”把植物拟人化，不合常理。"}, {"no": 3, "question": "I hope it doesn't rain.", "options": ["Of course not.", "Will it be wet?", "So do I."], "correct_index": 2, "correct_answer": "So do I.", "analysis": "“我希望别下雨。”对方回应 So do I “我也是”，用 So + 助动词 + 主语表示“我也这样想”。", "type": "情景应答", "traps": "Of course not 回应请求；Will it be wet? 是反问，不表示同感。"}, {"no": 4, "question": "Are you going to come inside soon?", "options": ["For ever.", "Not long.", "In a minute."], "correct_index": 2, "correct_answer": "In a minute.", "analysis": "“你很快就进来吗？”In a minute “马上”是时间上的回答，符合 Are you going to come inside soon?", "type": "情景应答", "traps": "For ever 是“永远”，不合；Not long 通常说 It won't be long，且与 soon 的提问搭配弱。"}, {"no": 5, "question": "Who gave you this book, Lucy?", "options": ["I bought it.", "For my birthday.", "My uncle was."], "correct_index": 0, "correct_answer": "I bought it.", "analysis": "“谁给你的这本书，Lucy？”——回答“我自己买的”I bought it. 说明来源。", "type": "情景应答", "traps": "For my birthday 只说明场合，没回答 who；My uncle was 用 was 指人，语法不完整（应为 My uncle did / It was my uncle）。"}, {"no": 6, "question": "Shall we go out for pizza tonight?", "options": ["I know that.", "It's very good.", "I'm too tired."], "correct_index": 2, "correct_answer": "I'm too tired.", "analysis": "“今晚出去吃披萨吗？”I'm too tired. “我太累了”是合理的婉拒。", "type": "情景应答", "traps": "It's very good 是对食物的评价，不回应提议；I know that 与提议无关。"}, {"no": 7, "question": "Do you mind if I come too?", "options": ["That's fine!", "I'd like to.", "I don't know if I can."], "correct_index": 0, "correct_answer": "That's fine!", "analysis": "“我也来可以吗？”That's fine! “没问题”表示同意。", "type": "情景应答", "traps": "I'd like to 是表达自己想要，不是同意对方；I don't know if I can 是犹豫，语义不合。"}, {"no": 8, "question": "There's someone at the door.", "options": ["Can I help you? ", "Well, go and answer it then.", "He's busy at the moment."], "correct_index": 1, "correct_answer": "Well, go and answer it then.", "analysis": "“门口有人。”Well, go and answer it then. “那你去开门呀”是符合逻辑的回应。", "type": "情景应答", "traps": "Can I help you? 是对门外的人说的，不是对屋里人说的；He's busy 与 the door 不搭配。"}, {"no": 9, "question": "How much butter do I need for this cake?", "options": ["I'd like one.", "I'll use some.", "I'm not sure."], "correct_index": 2, "correct_answer": "I'm not sure.", "analysis": "“这个蛋糕要多少黄油？”I'm not sure. “我不确定”是最自然的回答，因为说话人不确定用量。", "type": "情景应答", "traps": "I'd like one 中的 one 指蛋糕而非数量；I'll use some 没有回答 how much。"}, {"no": 10, "question": "How long are you here for?", "options": ["Since last week.", "Ten days ago.", "Till tomorrow."], "correct_index": 2, "correct_answer": "Till tomorrow.", "analysis": "“你在这儿待多久？”Till tomorrow. “到明天”回答持续时间。", "type": "情景应答", "traps": "Since last week 回答“从什么时候开始”（需现在完成时）；Ten days ago 回答“多久以前”。"}, {"no": 11, "question": "Have you guys had enough to eat?", "options": ["That's all right.", "Is there any more rice?", "It's not the right time."], "correct_index": 1, "correct_answer": "Is there any more rice?", "analysis": "“你们吃够了吗？”Is there any more rice? “还有米饭吗”暗示还想吃，是合理的接续。", "type": "情景应答", "traps": "That's all right 用于回应道歉/感谢；It's not the right time 与吃饭无关。"}, {"no": 12, "question": "That's my coat over there.", "options": ["Will you take it off?", "No, you haven't.", "Here you are."], "correct_index": 2, "correct_answer": "Here you are.", "analysis": "“那边是我的外套。”——递东西时的 Here you are. “给你”表示把外套递给对方。", "type": "情景应答", "traps": "Will you take it off? 是让脱掉外套，不合；No, you haven't 是否定完成时，不合语境。"}, {"no": 13, "question": "Let's go by bus.", "options": ["The train was expensive.", "We'll buy a ticket.", "It'll take too long."], "correct_index": 2, "correct_answer": "It'll take too long.", "analysis": "“我们坐公交去吧。”It'll take too long. “那要花太久”是反对理由，符合回应提议。", "type": "情景应答", "traps": "The train was expensive 跑题（说的是火车）；We'll buy a ticket 是同意，但语义不如 C 自然回应 Let's go by bus。"}, {"no": 14, "question": "Do you know my brother Charlie?", "options": ["Sorry, he's not here.", "I don't think I do.", "I know."], "correct_index": 1, "correct_answer": "I don't think I do.", "analysis": "“你认识我哥哥 Charlie 吗？”I don't think I do. “我想我不认识”是标准回答。", "type": "情景应答", "traps": "Sorry, he's not here 是找人的回答；I know 后缺宾语，语法不完整。"}, {"no": 15, "question": "Would you like some ice in your drink or not?", "options": ["I hope so.", "Yes, I shall.", "I don't mind."], "correct_index": 2, "correct_answer": "I don't mind.", "analysis": "“饮料里要加冰吗？”I don't mind. “我不介意/随便”表示都可以，回应 or not 的选择。", "type": "情景应答", "traps": "Yes, I shall 是将来时，不用于这种选择问句；I hope so 表示希望，不合。"}, {"no": 16, "question": "I hope I haven't ...... you any trouble by changing the arrangements.", "options": ["put", "caused", "made", "done"], "correct_index": 1, "correct_answer": "caused", "analysis": "cause sb trouble 是固定搭配“给某人添麻烦”，I haven't caused you any trouble 我有没有给你添麻烦。", "type": "词汇/搭配", "traps": "make trouble 是“制造麻烦/闹事”，不接 you；put/done 不与 trouble 构成此搭配。"}, {"no": 17, "question": "The floor is wet: don't run or you might ...... !", "options": ["stoop", "spill", "slip", "spin"], "correct_index": 2, "correct_answer": "slip", "analysis": "地面湿，别跑，否则会 slip “滑倒”。", "type": "词汇", "traps": "stoop 弯腰；spill 洒出；spin 旋转，都不符合“地滑会摔”的语境。"}, {"no": 18, "question": "When you come to my house, ...... your camera with you. ", "options": ["take", "show", "fetch", "bring"], "correct_index": 3, "correct_answer": "bring", "analysis": "bring 表示“带来”（从别处带到说话人这里），When you come to my house, bring your camera. 来我家时带上相机。", "type": "词汇", "traps": "take 是“带走”（从说话人这里拿到别处）；fetch 是“去取来”；show 是“展示”。"}, {"no": 19, "question": "Paul arrived at the shop ....... as the manager was closing for the day.", "options": ["even", "just", "still", "right"], "correct_index": 1, "correct_answer": "just", "analysis": "just as “正当……的时候”，Paul arrived just as the manager was closing for the day. “Paul 到的时候经理正要关门”。", "type": "副词", "traps": "even/still 不与 as 构成此结构；right as 非标准搭配。"}, {"no": 20, "question": "I would ...... to stay at home and relax for a change.", "options": ["rather", "better", "prefer", "enjoy"], "correct_index": 2, "correct_answer": "prefer", "analysis": "would prefer to do sth “更愿意做某事”，I would prefer to stay at home. 我宁愿待在家里。", "type": "句型", "traps": "would rather 后接动词原形（would rather stay），不能接 to；would better 应为 had better；would enjoy 后接 doing。"}, {"no": 21, "question": "Is there ...... of food for everyone?", "options": ["adequate", "enough", "sufficient", "plenty"], "correct_index": 3, "correct_answer": "plenty", "analysis": "plenty of 后接不可数名词 food，Is there plenty of food for everyone? 食物够大家吃吗？", "type": "词汇/语法", "traps": "enough 要后置修饰名词（enough food）或单独用；adequate/sufficient 是形容词，需说 adequate food，不能说 … of food。"}, {"no": 22, "question": "Lily says she's happy at school but she's ...... complaining.", "options": ["rarely", "sometimes", "always", "often"], "correct_index": 2, "correct_answer": "always", "analysis": "always complaining “总是抱怨”，结合 but 的转折：她说在学校开心，却总在抱怨。always 与现在进行时连用表“老是”。", "type": "副词/语义", "traps": "rarely 与 but 的转折逻辑相反；sometimes/often 语气不如 always 贴合“说开心却总抱怨”的矛盾。"}, {"no": 23, "question": "...... the step when you go in.", "options": ["Consider", "Mind", "Attend", "Look"], "correct_index": 1, "correct_answer": "Mind", "analysis": "Mind the step “小心台阶”，Mind 用于提醒注意。", "type": "词汇/搭配", "traps": "Consider 是“考虑”，Attend 后接 to，Look 后接 at，都不直接接 the step 表提醒。"}, {"no": 24, "question": "...... stay the night if it's too difficult to get home.", "options": ["At all costs", "By all means", "In all", "On the whole"], "correct_index": 1, "correct_answer": "By all means", "analysis": "By all means “当然可以、尽管”，By all means stay the night. 当然可以留下来过夜。", "type": "固定短语", "traps": "At all costs 是“不惜一切代价”；In all 是“总共”；On the whole 是“总的来说”。"}, {"no": 25, "question": "No ...... Hannah is happy when you think how many prizes she has won recently.", "options": ["surprise", "problem", "question", "wonder"], "correct_index": 3, "correct_answer": "wonder", "analysis": "No wonder “难怪”，No wonder Hannah is happy… 难怪 Hannah 这么开心……", "type": "固定句型", "traps": "No surprise 要加 It's；No problem 不用于此句；No question 是“毫无疑问”，语义不合。"}], "business": [{"no": 1, "question": "Why is the HR department sending this email?", "stimulus_html": "<div class=\"business-stimulus\"><p><strong>To:</strong> All staff</p><p><strong>From:</strong> HR Department</p><hr><p>Please remember that your manager must agree to any holiday dates before you complete a form.</p></div>", "options": ["to ask staff for some information", "to explain how something is done", "to tell managers about a problem"], "correct_index": 1, "correct_answer": "to explain how something is done", "analysis": "邮件开头说“请记住，在填写表格之前，假期日期必须得到经理同意”，是在说明请假流程怎么走，所以选 to explain how something is done。", "type": "阅读/主旨", "traps": "to ask staff for some information 是要信息；to tell managers about a problem 是向经理反映问题，邮件都不是这两个目的。"}, {"no": 2, "question": "Finefoods requires an agent to:", "stimulus_html": "<div class=\"business-stimulus\"><p><strong>Job opportunity:</strong> FINEFOODS</p><p><strong>Description:</strong><br>Agent required for nationwide distribution. Some experience in food retail an advantage. Refrigerated van provided.</p></div>", "options": ["own a suitable vehicle for delivery.", "be a specialist in food distribution.", "deliver goods all over the country."], "correct_index": 2, "correct_answer": "deliver goods all over the country.", "analysis": "广告要求 Agent required for nationwide distribution “全国分销的代理”，即 deliver goods all over the country。", "type": "阅读/细节", "traps": "own a suitable vehicle 是干扰：广告说 Refrigerated van provided 车是公司提供的；be a specialist 与 Some experience … an advantage（经验加分，非必须）矛盾。"}, {"no": 3, "question": "Staff should tell Jane Fellows", "stimulus_html": "<div class=\"business-stimulus\"><p><strong>To:</strong> All staff</p><p><strong>Subject:</strong> Accounts Course</p><hr><p>Staff wishing to enrol for the Accounts course should contact Jane Fellows, who needs to know numbers.</p></div>", "options": ["how many people have enrolled for the course.", "if they are interested in doing the course.", "which of the courses they have decided to do."], "correct_index": 1, "correct_answer": "if they are interested in doing the course.", "analysis": "原文 Staff wishing to enrol … should contact Jane Fellows, who needs to know numbers，意思是“想报名的人要联系她”，即 tell her if they are interested in doing the course。", "type": "阅读/同义转述", "traps": "how many people have enrolled 是 Jane 自己要知道的“数字”，不是员工该告诉她的内容；which of the courses 与 enrolled 不符。"}, {"no": 4, "question": "Contact Neil Smith if you want to:", "stimulus_html": "<div class=\"business-stimulus\"><p>Phone Neil Smith at our showroom for a free quotation, or to arrange a visit from our representative.</p></div>", "options": ["obtain information about the company’s prices.", "arrange a visit to the showroom.", "speak to a representative about special offers."], "correct_index": 0, "correct_answer": "obtain information about the company’s prices.", "analysis": "Phone Neil Smith … for a free quotation 打电话是为了“免费报价”，即 obtain information about the company's prices。", "type": "阅读/同义转述", "traps": "arrange a visit to the showroom 错：原文是 arrange a visit from our representative（代表上门），不是去展厅；special offers 文中未提。"}, {"no": 5, "question": "Choose the answer for 5", "options": ["departing", "abandoning", "defecting", "withdrawing"], "correct_index": 1, "correct_answer": "abandoning", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "5 空所在句：existing customers seem to be ___ you for the competition “现有客户似乎正……你而转投竞争对手”。abandon you for the competition = 离你而去、另投对手。", "type": "选词填空/搭配", "traps": "departing 要用 departing from；defecting 需 to；withdrawing 需 from，都不能直接接 you for the competition。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 6, "question": "Choose the answer for 6", "options": ["tastes", "try", "experiment", "attempt"], "correct_index": 1, "correct_answer": "try", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "You can ___ your service for yourself “你可以亲自体验一下自己的服务”，try 与 your service 直接搭配。", "type": "选词填空/搭配", "traps": "tastes 是第三人称单数，主语 you 后不能用；experiment 要接 on/with；attempt 表示“试图”需 attempt to do。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 7, "question": "Choose the answer for 7", "options": ["topics", "subjects", "headings", "issues"], "correct_index": 3, "correct_answer": "issues", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "identify the ___ on which customers will form their judgement “找出客户用来判断你服务的那些关键点/议题”，issues 表示议题、问题。", "type": "选词填空/搭配", "traps": "topics 偏“话题”，subjects 偏“科目”，headings 是“标题”，都与 on which 判断依据的语境不合。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 8, "question": "Choose the answer for 8", "options": ["outset", "introduction", "origin", "foundation"], "correct_index": 0, "correct_answer": "outset", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "at the outset “在开始时、起初”，是固定短语。全句说“一开始不可能知道所有这些问题，更别说答案了”。", "type": "选词填空/搭配", "traps": "introduction/origin/foundation 都不能与 at the ___ 构成“起初”的固定表达（at the origin 指在原点）。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 9, "question": "Choose the answer for 9", "options": ["danger", "risk", "peril", "hazard"], "correct_index": 1, "correct_answer": "risk", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "your reputation is at risk “你的声誉有风险”，at risk 是固定短语。", "type": "选词填空/搭配", "traps": "danger 要说 in danger；peril 常说 in peril；hazard 是具体危险源，均不与 at 构成此固定搭配。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 10, "question": "Choose the answer for 10", "options": ["going", "passing", "moving", "travelling"], "correct_index": 2, "correct_answer": "moving", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "it's a ___ target: today's satisfied customer is tomorrow's bored one “这是一个不断变化移动的目标”——满足感会变，今天满意明天就腻，moving target 是固定比喻。", "type": "选词填空/语义", "traps": "going target 不搭配；passing/travelling 不用于此固定比喻。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 11, "question": "Choose the answer for 11", "options": ["touches", "hits", "knocks", "strikes"], "correct_index": 1, "correct_answer": "hits", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>", "passage_id": "customerSatisfaction", "analysis": "A service level that hits the button today “今天达标/中上水平”，hit the button 在此表示“达到标准/恰到好处”，hits 与第三人称单数 a service level 一致。", "type": "选词填空/搭配", "traps": "touches/knocks/strikes 都不与 the button 构成“达到标准”的固定说法（hit the button 是固定短语）。", "passage_title": "Crash Course in satisfying your customers"}, {"no": 12, "question": "Choose the answer for 12", "options": ["ranges", "spreads", "distributes", "expands"], "correct_index": 0, "correct_answer": "ranges", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "the workforce, which ___ from six apprentices to permanent employees “从六名学徒扩展到正式员工”，range from … to … 表示“从……到……（范围）”。", "type": "选词填空/搭配", "traps": "spreads/distributes 是“传播/分配”；expands 后接 to 但其主语不用于 range from … to 的范围表达。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 13, "question": "Choose the answer for 13", "options": ["encourages", "supports", "promotes", "rewards"], "correct_index": 0, "correct_answer": "encourages", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "Reid actively ___ employees to progress through the company “Reid 积极鼓励员工在公司内晋升”，encourage sb to do sth。", "type": "选词填空/搭配", "traps": "supports 要用 support sb in doing；promotes 是“提拔”，后不接 to progress（语义重复）；rewards 是“奖励”，后接 for。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 14, "question": "Choose the answer for 14", "options": ["advanced", "focused", "worked", "handled"], "correct_index": 3, "correct_answer": "handled", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "each new project … is ___ with the same dedication “每个新项目都以同样的投入去做”，be handled with 表示“以……方式处理”。", "type": "选词填空/搭配", "traps": "advanced/focused/worked 都不与 with the same dedication 构成“被处理/执行”的搭配。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 15, "question": "Choose the answer for 15", "options": ["concerned", "involved", "preoccupied", "committed"], "correct_index": 1, "correct_answer": "involved", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "is ___ in the refurbishment of a major concert hall “目前参与一座大音乐厅的翻新”，be involved in 是固定搭配。", "type": "选词填空/搭配", "traps": "concerned/preoccupied 要接 with；committed 接 to，都不接 in。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 16, "question": "Choose the answer for 16", "options": ["cost", "budget", "estimate", "funding"], "correct_index": 1, "correct_answer": "budget", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "expected to be completed within ___ and on schedule “预计在预算内按期完成”，within budget 是固定短语“不超预算”。", "type": "选词填空/搭配", "traps": "within cost 不成立（应为 at cost）；within estimate/funding 非固定表达。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 17, "question": "Choose the answer for 17", "options": ["collection", "assortment", "portfolio", "accumulation"], "correct_index": 2, "correct_answer": "portfolio", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "project ___ includes numerous blue chip companies “项目组合（承接过的项目清单）包括众多蓝筹公司”，portfolio 可指“作品集/业务组合”。", "type": "选词填空/搭配", "traps": "collection/assortment/accumulation 都指实物或事物的“收集/积聚”，不用于项目业绩清单。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 18, "question": "Choose the answer for 18", "options": ["off", "on", "over", "out"], "correct_index": 3, "correct_answer": "out", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>", "passage_id": "reidJoinery", "analysis": "restoration work we carried ___ at Windsor Castle “我们在温莎城堡开展的修复工程”，carry out 是固定短语“实施、开展”。", "type": "选词填空/搭配", "traps": "carry off 是“拿走/获胜”，carry on 是“继续”，carry over 是“结转/延续”，都不表示“实施工程”。", "passage_title": "Reid Joinery - experts in wood"}, {"no": 19, "question": "Choose the answer for 19", "options": ["managing", "acting", "conducting", "running"], "correct_index": 3, "correct_answer": "running", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "competitors, which are currently ___ at a loss “目前正在亏损经营”，run at a loss 是固定表达，此处用 running（现在分词）。", "type": "选词填空/搭配", "traps": "managing/acting/conducting 都不与 at a loss 搭配；act at a loss 语义不通。", "passage_title": "Business case study: OFC Co-operative"}, {"no": 20, "question": "Choose the answer for 20", "options": ["statement", "announcement", "promise", "undertaking"], "correct_index": 0, "correct_answer": "statement", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "its mission ___ “其使命宣言”，mission statement 是固定短语“使命宣言/宗旨说明”。", "type": "选词填空/搭配", "traps": "announcement 是“公告”；promise 是“承诺”；undertaking 是“承担的事/保证”，都不与 mission 构成固定术语。", "passage_title": "Business case study: OFC Co-operative"}, {"no": 21, "question": "Choose the answer for 21", "options": ["assess", "value", "reckon", "figure"], "correct_index": 0, "correct_answer": "assess", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "to ___ his employees' training needs “评估员工的培训需求”，assess needs 是固定搭配“评估需求”。", "type": "选词填空/搭配", "traps": "value 是“估价/重视”；reckon 是“认为/估算”，后常接 that；figure 需接 out，都不直接接 needs。", "passage_title": "Business case study: OFC Co-operative"}, {"no": 22, "question": "Choose the answer for 22", "options": ["classified", "recognised", "identified", "regarded"], "correct_index": 1, "correct_answer": "recognised", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "nationally ___ qualifications “国家认可的资格证书”，recognised 在此表示“被认可的”。", "type": "选词填空/搭配", "traps": "classified 是“保密/分类”，identified 是“被识别出”，regarded 要接 as，均不符合“国家认可”的语义。", "passage_title": "Business case study: OFC Co-operative"}, {"no": 23, "question": "Choose the answer for 23", "options": ["access", "entrance", "availability", "admission"], "correct_index": 0, "correct_answer": "access", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "have ___ to training and good working conditions “能够获得培训和良好的工作条件”，have access to 是固定搭配“有机会使用/获得”。", "type": "选词填空/搭配", "traps": "entrance 是“入口”；availability 是“可用性”；admission 是“准许进入（场所）”，都不与 have … to training 搭配。", "passage_title": "Business case study: OFC Co-operative"}, {"no": 24, "question": "Choose the answer for 24", "options": ["ranks", "statures", "levels", "positions"], "correct_index": 2, "correct_answer": "levels", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "staff at all ___ of the company “公司各个层级的员工”，at all levels 是固定短语。", "type": "选词填空/搭配", "traps": "ranks 是“军衔/行列”，要说 in the ranks；statures 是“身高/声望”；positions 是“职位”，不与 at all … 构成层级表达。", "passage_title": "Business case study: OFC Co-operative"}, {"no": 25, "question": "Choose the answer for 25", "options": ["seeming", "showing", "looking", "appearing"], "correct_index": 2, "correct_answer": "looking", "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>", "passage_id": "ofcCooperative", "analysis": "The future of the company is ___ good “公司的未来看起来不错”，is looking good 是现在进行时表“看来”，looking 与 is 构成进行时。", "type": "选词填空/搭配", "traps": "seeming/showing/appearing 都不能与 is 构成 is looking good 这种固定说法；appearing 需接 to be。", "passage_title": "Business case study: OFC Co-operative"}], "young_learners": [{"no": 1, "question": "Choose your answer", "image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/1.jpg", "image_alt": "A banana on a green background", "options": ["This is blue", "This is yellow", "This is red"], "correct_index": 1, "correct_answer": "This is yellow", "analysis": "图片是一根香蕉，香蕉是黄色的，所以选 This is yellow。", "type": "看图选词", "traps": "blue 蓝色、red 红色都是颜色词，但不符合图片。先认颜色词：yellow 黄、blue 蓝、red 红。"}, {"no": 2, "question": "Choose your answer", "image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/2.jpg", "image_alt": "Two birds on a green background", "options": ["These are bees.", "These are bears.", "These are birds."], "correct_index": 2, "correct_answer": "These are birds.", "analysis": "图片是两只小鸟，birds 是 bird 的复数，所以选 These are birds. “这些是鸟。”", "type": "看图选词", "traps": "bees 蜜蜂、bears 熊，与图片不符；注意 These are + 复数名词。"}, {"no": 3, "question": "Choose your answer", "image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/3.jpg", "image_alt": "A tree in rainy weather", "options": ["It's a sunny day.", "It's a rainy day.", "It's a windy day."], "correct_index": 1, "correct_answer": "It's a rainy day.", "analysis": "图片中在下雨（有雨滴），所以是 It's a rainy day. “今天是个雨天。”", "type": "看图选词", "traps": "sunny 晴朗、windy 刮风；rainy 由 rain + y 构成，表示“下雨的”。"}, {"no": 4, "question": "Did you enjoy the party, Clare?", "options": ["Yes, me too.", "Yes, you did.", "Yes, very much."], "correct_index": 2, "correct_answer": "Yes, very much.", "analysis": "“你玩得开心吗？”回答 Yes, very much. “是的，非常开心。”very much 表示程度。", "type": "情景对话", "traps": "me too 是“我也是”，不能回答 Did you…；Yes, you did 是“是的，你做了”，人称错了。"}, {"no": 5, "question": "What's your new teacher like, Carla?", "options": ["She teaches us English and music.", "She likes playing table tennis.", "She's very nice and friendly."], "correct_index": 2, "correct_answer": "She's very nice and friendly.", "analysis": "“你的新老师怎么样？”问的是老师的性格/人好不好，She's very nice and friendly. “她很好很友善”正好回答 What's … like。", "type": "情景对话", "traps": "teaches… 是“教什么”；likes playing… 是“喜欢什么”；What's sb like 问的是“人怎么样”，不是职业或爱好。"}, {"no": 6, "question": "I love this photo of your family, David!", "options": ["Yes, please!", "If you like!", "So do I!"], "correct_index": 2, "correct_answer": "So do I!", "analysis": "“我喜欢你全家的这张照片！”表示同感用 So do I! “我也喜欢！”", "type": "情景对话", "traps": "Yes, please 用于请求；If you like 是“如果你喜欢”，都不表示赞同对方的感受。"}, {"no": 7, "question": "Choose the answer for 7", "options": ["was", "be", "are"], "correct_index": 2, "correct_answer": "are", "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>", "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg", "passage_id": "moonText", "analysis": "If there ___ no clouds “如果没有云”，there be 句型的 be 要与后面的复数 clouds 一致，用 are。", "type": "语法/be动词", "traps": "was 是单数过去式；be 是原形，不能直接用在 there 后。"}, {"no": 8, "question": "Choose the answer for 8", "options": ["of", "for", "from"], "correct_index": 0, "correct_answer": "of", "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>", "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg", "passage_id": "moonText", "analysis": "other kinds ___ weather “其他种类的天气”，用 of 表示所属：“……的种类”。", "type": "语法/介词", "traps": "for 表示“为了”，from 表示“来自”，都不表示“种类 of”。"}, {"no": 9, "question": "Choose the answer for 9", "options": ["took", "take", "taken"], "correct_index": 2, "correct_answer": "taken", "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>", "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg", "passage_id": "moonText", "analysis": "rockets have ___ astronauts there “火箭已经把宇航员送到那里了”，have + 过去分词构成现在完成时，take 的过去分词是 taken。", "type": "语法/时态", "traps": "took 是过去式；take 是原形，都不能跟在 have 后面。"}, {"no": 10, "question": "Choose the answer for 10", "options": ["whose", "that", "what"], "correct_index": 1, "correct_answer": "that", "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>", "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg", "passage_id": "moonText", "analysis": "The first person ___ walked on the moon “第一个在月球上行走的人”，先行词指人且在从句中作主语，用 that（也可用 who）。", "type": "语法/定语从句", "traps": "whose 表所属“谁的”；what 不引导定语从句，也不能作关系代词指人。"}, {"no": 11, "question": "Where's Dad now?", "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q11.mp3", "options": ["Living room", "Bathroom", "Kitchen"], "correct_index": 2, "correct_answer": "Kitchen", "option_images": ["https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/11.1.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/11.2.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/11.3.jpg"], "analysis": "听录音问的是 Where's Dad now? “爸爸现在在哪？”录音内容指向厨房，所以选 Kitchen。", "type": "听力/图片选择", "traps": "Living room 客厅、Bathroom 浴室是干扰项；听的时候抓住地点词。"}, {"no": 12, "question": "What will Natalie wear to the party?", "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q12.mp3", "options": ["Jeans and patterned top", "Blue skirt and white top", "Jeans and white top"], "correct_index": 0, "correct_answer": "Jeans and patterned top", "option_images": ["https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/12.1.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/12.2.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/12.3.jpg"], "analysis": "“Natalie 会穿什么去派对？”录音答案是 Jeans and patterned top “牛仔裤和带图案的上衣”。", "type": "听力/图片选择", "traps": "Blue skirt and white top、Jeans and white top 是录音里出现过的干扰组合，要注意听清“带图案”这个词。"}, {"no": 13, "question": "What's Ellie doing now?", "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q13.mp3", "options": ["Playing piano", "Using computer", "Doing homework"], "correct_index": 2, "correct_answer": "Doing homework", "option_images": ["https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/13.1.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/13.2.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/13.3.jpg"], "analysis": "“Ellie 现在在做什么？”录音答案是 Doing homework “做作业”。", "type": "听力/图片选择", "traps": "Playing piano 弹钢琴、Using computer 用电脑是听到的其他动作；现在进行时 be doing 是关键词。"}, {"no": 14, "question": "What's the girl's favourite birthday present?", "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q14.mp3", "options": ["Robot", "Mobile phone", "Bicycle"], "correct_index": 0, "correct_answer": "Robot", "option_images": ["https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/14.1.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/14.2.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/14.3.jpg"], "analysis": "“女孩最喜欢的生日礼物是什么？”录音答案是 Robot 机器人。", "type": "听力/图片选择", "traps": "Mobile phone 手机、Bicycle 自行车是干扰项；注意 favourite 这个词之后才是答案。"}, {"no": 15, "question": "What time is the football match?", "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q15.mp3", "options": ["Clock option 1", "Clock option 2", "Clock option 3"], "correct_index": 2, "correct_answer": "Clock option 3", "option_images": ["https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/15.1.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/15.2.jpg", "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/15.3.jpg"], "analysis": "“足球比赛几点开始？”录音答案是 Clock option 3（第三个钟面）。", "type": "听力/图片选择", "traps": "要听清时间表达（如 half past…、… o'clock），再对照选项钟面。"}]};
+
+const TESTS = {
+  general_english: {
+    name:"成人通用", full:"General English（成人）", total:25,
+    bands:[
+      [0,8,1,"A2 Key（KET）及以下","基础尚在形成中，建议继续巩固，先准备 A2 Key。"],
+      [9,13,2,"A2 Key（KET）","可报考 A2 Key，属于基础级（A2）。"],
+      [14,15,3,"A2 Key 或 B1 Preliminary（PET）","处于 A2 与 B1 之间，可报 A2 Key 或尝试 B1 Preliminary。"],
+      [16,17,4,"B1 Preliminary（PET）","可报考 B1 Preliminary，属于中级（B1）。"],
+      [18,19,5,"B1 Preliminary 或 B2 First（FCE）","处于 B1 与 B2 之间，可报 B1 Preliminary 或挑战 B2 First。"],
+      [20,20,6,"B2 First（FCE）","可报考 B2 First（FCE），属于中高级（B2）。"],
+      [21,22,7,"B2 First 或 C1 Advanced（CAE）","处于 B2 与 C1 之间，可报 B2 First 或尝试 C1 Advanced。"],
+      [23,23,8,"C1 Advanced（CAE）或 C2 Proficiency（CPE）","处于 C1 与 C2 之间，可报 C1 Advanced 或 C2 Proficiency。"],
+      [24,25,9,"C2 Proficiency（CPE）","可报考 C2 Proficiency（CPE），属于最高级（C2）。"]
+    ]
+  },
+  for_schools: {
+    name:"青少版", full:"For Schools（青少版）", total:25,
+    bands:[
+      [0,4,1,"剑桥少儿英语（Starters 等）","建议先备考剑桥少儿英语，打好基础。"],
+      [5,9,2,"剑桥少儿英语","可报考剑桥少儿英语考试。"],
+      [10,11,3,"剑桥少儿英语 或 A2 Key 青少版","少儿英语或 A2 Key 青少版都可以考虑。"],
+      [12,15,4,"A2 Key 青少版","可报考 A2 Key 青少版（A2 级）。"],
+      [16,17,5,"A2 Key 青少版 或 B1 Preliminary 青少版","处于 A2 与 B1 之间，可报 A2 Key 或尝试 B1 Preliminary 青少版。"],
+      [18,18,6,"B1 Preliminary 青少版","可报考 B1 Preliminary 青少版（B1 级）。"],
+      [19,20,7,"B1 Preliminary 青少版 或 B2 First 青少版","处于 B1 与 B2 之间，可报 B1 Preliminary 或挑战 B2 First 青少版。"],
+      [21,21,8,"B2 First 青少版","可报考 B2 First 青少版（B2 级）。"],
+      [22,22,9,"B2 First 青少版 或 C1 Advanced","处于 B2 与 C1 之间，可报 B2 First 青少版或 C1 Advanced。"],
+      [23,23,10,"C1 Advanced","可报考 C1 Advanced（C1 级）。"],
+      [24,24,11,"C1 Advanced 或 C2 Proficiency","处于 C1 与 C2 之间，可报 C1 Advanced 或 C2 Proficiency。"],
+      [25,25,12,"C2 Proficiency","可报考 C2 Proficiency（C2 级）。"]
+    ]
+  },
+  business: {
+    name:"商务英语", full:"Business（商务英语）", total:25,
+    bands:[
+      [0,9,1,"BEC 初级（Preliminary）","建议继续练习，先准备 BEC 初级。"],
+      [10,14,2,"BEC 初级（Preliminary）","可开始准备 BEC 初级（Preliminary）。"],
+      [15,16,3,"BEC 初级 或 BEC 中级（Vantage）","处于初级与中级之间，可报 BEC 初级或尝试 BEC 中级。"],
+      [17,19,4,"BEC 中级（Vantage）","可报考 BEC 中级（Vantage）。"],
+      [20,20,5,"BEC 中级 或 BEC 高级（Higher）","处于中级与高级之间，可报 BEC 中级或挑战 BEC 高级。"],
+      [21,25,6,"BEC 高级（Higher）","可报考 BEC 高级（Higher）。"]
+    ]
+  },
+  young_learners: {
+    name:"少儿", full:"Young Learners（剑桥少儿英语）", total:15,
+    bands:[
+      [0,5,1,"剑桥少儿英语一级（Pre-A1 Starters）","与老师讨论如何备考剑桥少儿英语一级。"],
+      [6,10,2,"剑桥少儿英语二级（A1 Movers）","与老师讨论如何备考剑桥少儿英语二级。"],
+      [11,15,3,"剑桥少儿英语三级（A2 Flyers）","与老师讨论如何备考剑桥少儿英语三级。"]
+    ]
+  }
+};
+
+function testBand(key,score){
+  const t=TESTS[key];
+  for(const b of t.bands){ if(score>=b[0] && score<=b[1]) return b; }
+  return t.bands[t.bands.length-1];
+}
+
+const ORDER = ["general_english","for_schools","business","young_learners"];
+
+/* ---------------- 通行码 ---------------- */
+const GATE = { hash: "1607bc9c4e6fed11f41de59056e55a1e6da9008269920b64ff202190fb3419fd", storageKey: "tye_gate_ok" };
+async function sha256hex(str){
+  if(window.crypto && crypto.subtle && crypto.subtle.digest){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  // 兜底：非安全上下文（file:// 等）时用纯 JS SHA-256
+  return jsSha256(str);
+}
+function jsSha256(ascii){
+  // minimal, non-incremental SHA-256 over UTF-8 string
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = [...new TextEncoder().encode(ascii)];
+  const bitLen = bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  const b64=[...bytes];
+  for(let i=7;i>=0;i--) b64.push((bitLen>>>(i*8))&0xff);
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const r=(x,n)=>(x>>>n)|(x<<(32-n)), add=(a,b)=>(a+b)>>>0;
+  for(let c=0;c<b64.length;c+=64){
+    const w=new Array(64).fill(0);
+    for(let i=0;i<16;i++) w[i]=(b64[c+i*4]<<24)|(b64[c+i*4+1]<<16)|(b64[c+i*4+2]<<8)|b64[c+i*4+3];
+    for(let i=16;i<64;i++){
+      const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3);
+      const s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=add(add(add(w[i-16],s0),add(w[i-7],s1)),0);
+    }
+    let [a,b,c2,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      const S1=r(e,6)^r(e,11)^r(e,25), ch=(e&f)^(~e&g), t1=add(add(add(add(h,S1),ch),K[i]),w[i]);
+      const S0=r(a,2)^r(a,13)^r(a,22), maj=(a&b)^(a&c2)^(b&c2), t2=add(add(S0,maj),0);
+      h=g; g=f; f=e; e=add(d,t1); d=c2; c2=b; b=a; a=add(t1,t2);
+    }
+    H[0]=add(H[0],a); H[1]=add(H[1],b); H[2]=add(H[2],c2); H[3]=add(H[3],d);
+    H[4]=add(H[4],e); H[5]=add(H[5],f); H[6]=add(H[6],g); H[7]=add(H[7],h);
+  }
+  return H.map(x=>x.toString(16).padStart(8,"0")).join("");
+}
+async function gateVerify(raw){
+  const norm = String(raw||"").trim().toUpperCase();
+  if(!norm) return false;
+  const h = await sha256hex("cambridge-tye-2026-v1::" + norm);
+  return h === GATE.hash;
+}
+function gateUnlocked(){
+  try{ return localStorage.getItem(GATE.storageKey) === "1"; }catch(e){ return false; }
+}
+function gateSetUnlocked(){
+  try{ localStorage.setItem(GATE.storageKey,"1"); }catch(e){}
+}
+
+/* ---------------- 状态 ---------------- */
+let state = { key:null, answers:[] };
+const chooseView=document.getElementById("chooseView");
+const quizView=document.getElementById("quizView");
+const resultView=document.getElementById("resultView");
+const gateView=document.getElementById("gateView");
+
+function show(v){
+  gateView.classList.toggle("hidden", v!=="gate");
+  chooseView.classList.toggle("hidden", v!=="choose");
+  quizView.classList.toggle("hidden", v!=="quiz");
+  resultView.classList.toggle("hidden", v!=="result");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------------- 通行码交互 ---------------- */
+const gateForm=document.getElementById("gateForm");
+const gateInput=document.getElementById("gateInput");
+const gateErr=document.getElementById("gateErr");
+const gateOk=document.getElementById("gateOk");
+gateForm.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  gateErr.classList.remove("show"); gateOk.classList.remove("show");
+  const v = gateInput.value;
+  if(!v.trim()){ gateErr.textContent="请输入通行码。"; gateErr.classList.add("show"); return; }
+  const ok = await gateVerify(v);
+  if(ok){
+    gateSetUnlocked();
+    gateOk.classList.add("show");
+    setTimeout(()=>{ gateInput.value=""; show("choose"); }, 420);
+  }else{
+    gateErr.textContent="通行码不正确，请核对后重试。";
+    gateErr.classList.add("show");
+    document.querySelector(".gate-card").classList.remove("shake");
+    void document.querySelector(".gate-card").offsetWidth;
+    document.querySelector(".gate-card").classList.add("shake");
+    gateInput.select();
+  }
+});
+
+/* ---------------- 选择版本 ---------------- */
+const vgrid=document.getElementById("vgrid");
+const WHY = {
+  general_english: "适合想考 <b>B1–C2 成人版</b>，或只是想大致知道自己水平的人。",
+  for_schools: "适合想考 <b>A2/B1/B2 青少版</b>，或是在校中小学生。",
+  business: "适合想考 <b>BEC 商务英语</b>，或在工作中用英语的人。",
+  young_learners: "适合给孩子测，或想估 <b>剑桥少儿英语</b>（Starters / Movers / Flyers）。"
+};
+ORDER.forEach(k=>{
+  const t=TESTS[k], qs=DATA[k];
+  const btn=document.createElement("button");
+  btn.className="vcard";
+  btn.innerHTML=`<span class="vname">${t.name}</span>
+    <span class="vdesc">${t.full}</span>
+    <span class="vwhy">${WHY[k]}</span>
+    <span class="vcount">${qs.length} 题 · 满分 ${qs.length}</span>`;
+  btn.onclick=()=>startQuiz(k);
+  vgrid.appendChild(btn);
+});
+const chooseNote = document.createElement("p");
+chooseNote.className="choose-note";
+chooseNote.innerHTML = "不知道选哪个？这四套都是用来“测水平”的，不是按难度分级——答完自然出级别。年龄只是辅助；没有特定目标时，<strong>成人通用（General English）</strong>覆盖面最广。";
+chooseView.appendChild(chooseNote);
+
+/* ---------------- 开始答题 ---------------- */
+const qbox=document.getElementById("questions");
+const finishActions=document.getElementById("finishActions");
+const hudName=document.getElementById("hudName");
+const hudTotal=document.getElementById("hudTotal");
+const hudDone=document.getElementById("hudDone");
+const hudOk=document.getElementById("hudOk");
+const hudBad=document.getElementById("hudBad");
+const hudBar=document.getElementById("hudBar");
+const hudHint=document.getElementById("hudHint");
+const hudWrap=document.querySelector(".hudwrap");
+
+function syncHudHeight(){
+  const h = Math.ceil(hudWrap.getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--hudh", h + "px");
+}
+if(window.ResizeObserver){ new ResizeObserver(syncHudHeight).observe(hudWrap); }
+window.addEventListener("resize", syncHudHeight);
+
+function startQuiz(key){
+  state.key=key;
+  state.answers=DATA[key].map(()=>({picked:null, correct:null}));
+  hudName.textContent=TESTS[key].full;
+  hudTotal.textContent=DATA[key].length;
+  renderQuestions();
+  updateHud();
+  show("quiz");
+  requestAnimationFrame(syncHudHeight);
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+/* ---------------- 渲染题目 ---------------- */
+function stemText(q){
+  let t=q.question;
+  if(/^Choose the answer for \d+$/.test(t)) t="选出第 "+q.no+" 空应填的词";
+  return t;
+}
+
+function buildPassage(q){
+  // 返回 {el:passageWrap, body:bodyEl}
+  const wrap=document.createElement("div");
+  wrap.className="passage-wrap";
+  wrap.dataset.pid=q.passage_id||"p";
+  const head=document.createElement("div");
+  head.className="pw-head";
+  const title=document.createElement("span");
+  title.className="pw-title";
+  title.textContent = q.passage_title || "阅读材料";
+  head.appendChild(title);
+  const tip=document.createElement("span");
+  tip.className="pw-tip";
+  tip.textContent="向下滚题目，文章会固定在顶部";
+  head.appendChild(tip);
+  wrap.appendChild(head);
+
+  const body=document.createElement("div");
+  body.className="pw-body";
+  if(q.passage_image){
+    const img=document.createElement("img");
+    img.src=q.passage_image; img.alt="passage image";
+    body.appendChild(img);
+  }
+  const inner=document.createElement("div");
+  inner.innerHTML=q.passage;
+  inner.querySelectorAll(".yl-gap-marker").forEach(el=>{
+    el.classList.add("gapmark");
+    el.textContent="("+el.textContent+")";
+  });
+  body.appendChild(inner);
+  wrap.appendChild(body);
+
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.className="pw-collapse";
+  btn.innerHTML='<span class="arr">▲</span> <span class="pw-collapse-txt">收起文章</span>';
+  btn.onclick=()=>{
+    const collapsed=wrap.classList.toggle("collapsed");
+    btn.querySelector(".pw-collapse-txt").textContent=collapsed?"展开文章":"收起文章";
+    btn.querySelector(".arr").textContent=collapsed?"▼":"▲";
+  };
+  btn.querySelector(".arr").textContent="▲";
+  wrap.appendChild(btn);
+  return {el:wrap, body:body, collapseBtn:btn};
+}
+
+function renderQuestions(){
+  const key=state.key, qs=DATA[key];
+  qbox.innerHTML="";
+  let curBlock=null, curPid=null;
+
+  qs.forEach((q,qi)=>{
+    // 需要独立成块的文章题（选词填空）：每个 passage_id 一个 pblock
+    if(q.passage){
+      if(q.passage_id!==curPid){
+        curPid=q.passage_id;
+        curBlock=document.createElement("div");
+        curBlock.className="pblock";
+        curBlock.dataset.pid=curPid;
+        const p=buildPassage(q);
+        curBlock.appendChild(p.el);
+        curBlock.dataset.btnText=[...p.collapseBtn.querySelectorAll("span")].map(x=>x.textContent).join("|");
+        qbox.appendChild(curBlock);
+      }
+      const card=document.createElement("div");
+      card.className="q pq";
+      card.dataset.qi=qi;
+      curBlock.appendChild(card);
+      card._q=q;
+      renderCardInto(card,q,qi,true);
+      return;
+    }
+
+    // 普通题：自己一张卡
+    const card=document.createElement("div");
+    card.className="q";
+    card.dataset.qi=qi;
+    renderCardInto(card,q,qi,false);
+    qbox.appendChild(card);
+  });
+}
+
+function renderCardInto(card,q,qi,isPassageQ){
+  const head=document.createElement("div");
+  head.className="qhead";
+  head.innerHTML=`<span class="qno">第 ${q.no} 题</span>`+(q.type?`<span class="qtype">${escapeHtml(q.type)}</span>`:"");
+  card.appendChild(head);
+
+  if(q.stimulus_html){
+    const st=document.createElement("div");
+    st.className="stim"; st.innerHTML=q.stimulus_html;
+    card.appendChild(st);
+  }
+
+  const stem=document.createElement("div");
+  stem.className="stem";
+  stem.textContent=stemText(q);
+  card.appendChild(stem);
+
+  if(q.image){
+    const im=document.createElement("div");
+    im.className="qimg";
+    const img=document.createElement("img");
+    img.src=q.image; img.alt=q.image_alt||"";
+    img.loading="lazy";
+    im.appendChild(img);
+    card.appendChild(im);
+  }
+  if(q.audio){
+    const au=document.createElement("div");
+    au.className="qaudio";
+    au.innerHTML=`<audio controls preload="none" src="${q.audio}"></audio>`;
+    card.appendChild(au);
+  }
+
+  const optsWrap=document.createElement("div");
+  optsWrap.className="opts";
+  q.options.forEach((o,oi)=>{
+    const row=document.createElement("div");
+    row.className="opt";
+    row.dataset.i=oi;
+    const k=document.createElement("span"); k.className="k"; k.textContent="ABCD"[oi];
+    row.appendChild(k);
+    const txt=document.createElement("span"); txt.textContent=o;
+    row.appendChild(txt);
+    if(q.option_images && q.option_images[oi]){
+      const img=document.createElement("img"); img.className="oimg"; img.src=q.option_images[oi]; img.alt=o;
+      row.appendChild(img);
+    }
+    const mk=document.createElement("span"); mk.className="mark";
+    row.appendChild(mk);
+    row.onclick=()=>pick(qi,oi);
+    optsWrap.appendChild(row);
+  });
+  card.appendChild(optsWrap);
+}
+
+/* ---------------- 作答（只记录选择，不显示对错） ---------------- */
+function pick(qi, oi){
+  const a=state.answers[qi];
+  const q=DATA[state.key][qi];
+  if(a.picked===oi) return;           // 重复点同一项不处理
+  a.picked=oi;                        // 可自由改选，提交时再统一判分
+
+  const card=qbox.querySelector(`.q[data-qi="${qi}"]`);
+  if(!card) return;
+  const opts=[...card.querySelectorAll(".opt")];
+  opts.forEach((el,i)=>{
+    el.classList.toggle("selected", i===oi);   // 只高亮当前所选，可再次点击切换
+  });
+  updateHud();
+}
+
+function updateHud(){
+  const qs=DATA[state.key];
+  const done=state.answers.filter(a=>a.picked!==null).length;
+  hudDone.textContent=done;
+  hudBar.style.width=(done/qs.length*100)+"%";
+  // 作答过程中不披露对错数量
+  hudHint.innerHTML = done===qs.length
+    ? `<span class="hint-tag">已答完 ${done}/${qs.length} 题，点击下方“提交”查看成绩与解析。</span>`
+    : `<span class="hint-pending">作答过程中不显示对错；提交后统一查看错题解析（已答 ${done}/${qs.length}）。</span>`;
+  if(done===qs.length) finishActions.style.display="flex";
+}
+
+document.getElementById("quitBtn").onclick=()=>{
+  state={key:null,answers:[]};
+  show("choose");
+};
+document.getElementById("finishBtn").onclick=showResult;
+
+/* ---------------- 结果 ---------------- */
+function buildExplainHtml(q, picked){
+  const correct = picked===q.correct_index;
+  const ansline = correct
+    ? `✓ 回答正确！正确答案：${"ABCD"[q.correct_index]} · ${escapeHtml(q.correct_answer)}`
+    : `✗ 回答错误。你选了 ${"ABCD"[picked]} · ${escapeHtml(q.options[picked])}；正确答案：${"ABCD"[q.correct_index]} · ${escapeHtml(q.correct_answer)}`;
+  return `<div class="explain show ${correct?"good":"bad"}">
+      <div class="ansline">${ansline}</div>
+      <p><span class="lbl">解析：</span>${escapeHtml(q.analysis||"")}</p>
+      ${q.traps?`<p class="trap"><span class="lbl">易错点：</span>${escapeHtml(q.traps)}</p>`:""}
+    </div>`;
+}
+
+function showResult(){
+  const key=state.key, qs=DATA[key], t=TESTS[key];
+  const total=qs.length;
+  // 提交时统一判分
+  const ok=state.answers.filter((a,qi)=>a.picked===qs[qi].correct_index).length;
+  const bad=total-ok;
+  const band=testBand(key,ok);
+
+  const wrongs=[];
+  qs.forEach((q,qi)=>{
+    if(state.answers[qi].picked!==q.correct_index) wrongs.push({q, picked:state.answers[qi].picked, qi});
+  });
+
+  let html="";
+  html+=`<div class="result-card">
+    <h2>测试结果 · ${t.full}</h2>
+    <div class="bigline">
+      <div><span class="num tot">${total}</span> <span>题总数</span></div>
+      <div><span class="num ok">${ok}</span> <span>题答对</span></div>
+      <div><span class="num bad">${bad}</span> <span>题答错</span></div>
+    </div>
+    <div class="lvlbox">
+      <div class="lvtag">对应级别</div>
+      <div class="lvname">${band[3]}</div>
+      <div class="lvdesc">${band[4]}${band[2]?`（档位 Band ${band[2]}）`:""}</div>
+    </div>`;
+
+  if(wrongs.length){
+    html+=`<div class="wronglist"><h3>错题解析（${wrongs.length} 题）</h3>`;
+    wrongs.forEach(({q,picked})=>{
+      html+=`<div class="wq">
+        <div class="wq-t">第 ${q.no} 题 · ${q.type?escapeHtml(q.type):""}</div>
+        <div class="wq-a">题干：${escapeHtml(stemText(q))}</div>
+        <div class="wq-a">你的选择：<b class="bad">${escapeHtml(q.options[picked])}</b> ｜ 正确答案：<b class="good">${escapeHtml(q.correct_answer)}</b></div>
+        <div class="wq-d"><b>原因参考：</b>${escapeHtml(q.analysis||"")}${q.traps?`<br><span style="color:#8a5a16">易错点：${escapeHtml(q.traps)}</span>`:""}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  }else{
+    html+=`<div class="lvlbox" style="background:#f1faf4;border-color:#b8e3c8;margin-top:16px">
+      <div class="lvname" style="color:var(--ok);font-size:17px">🎉 全部答对，没有错题！</div>
+    </div>`;
+  }
+
+  // 全部解析（默认收起）
+  html+=`<div class="alltab" id="alltab">
+    <button type="button" id="allToggle" aria-expanded="false">
+      <span>展开全部题目解析（共 ${total} 题，含答对的）</span>
+      <span class="caret">▾</span>
+    </button>
+    <div class="body" id="allBody">`;
+  qs.forEach((q,qi)=>{
+    const picked=state.answers[qi].picked;
+    const correct=picked===q.correct_index;
+    html+=`<div class="aq ${correct?"good":"bad"}">
+      <div class="aq-t">第 ${q.no} 题 · ${q.type?escapeHtml(q.type):""} ${correct?'<b class="good">✓ 答对</b>':'<b class="bad">✗ 答错</b>'}</div>
+      <div class="aq-a">题干：${escapeHtml(stemText(q))}</div>
+      <div class="aq-a">你的选择：<b class="${correct?"good":"bad"}">${escapeHtml(q.options[picked])}</b> ｜ 正确答案：<b class="good">${escapeHtml(q.correct_answer)}</b></div>
+      <div class="aq-d"><b>解析：</b>${escapeHtml(q.analysis||"")}${q.traps?`<br><span style="color:#8a5a16">易错点：${escapeHtml(q.traps)}</span>`:""}</div>
+    </div>`;
+  });
+  html+=`</div></div>`;
+
+  html+=`<div class="actions">
+    <button class="btn pri" id="againBtn">重做本套</button>
+    <button class="btn" id="backBtn">选其他版本</button>
+  </div></div>`;
+
+  resultView.innerHTML=html;
+  document.getElementById("againBtn").onclick=()=>startQuiz(key);
+  document.getElementById("backBtn").onclick=()=>{state={key:null,answers:[]};show("choose");};
+  const at=document.getElementById("allToggle");
+  at.onclick=()=>{
+    const tab=document.getElementById("alltab");
+    const open=tab.classList.toggle("open");
+    at.setAttribute("aria-expanded", open?"true":"false");
+    at.querySelector("span").textContent = open
+      ? `收起全部题目解析（共 ${total} 题）`
+      : `展开全部题目解析（共 ${total} 题，含答对的）`;
+  };
+  show("result");
+}
+
+/* ---------------- 启动 ---------------- */
+if(gateUnlocked()){ show("choose"); } else { show("gate"); requestAnimationFrame(()=>gateInput && gateInput.focus()); }
+</script>
+</body>
+</html>
