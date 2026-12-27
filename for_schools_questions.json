@@ -1,0 +1,370 @@
+{
+  "test": {
+    "name": "Test your English - 青少版 (For Schools)",
+    "url": "https://www.cambridgeenglish.cn/test-your-english/for-schools/",
+    "total": 25,
+    "bands": 12
+  },
+  "questions": [
+    {
+      "no": 1,
+      "question": "Could you tell me your surname?",
+      "options": [
+        "Would you like me to spell it?",
+        "Do you like my family name?",
+        "How do I say that?"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Would you like me to spell it?",
+      "analysis": "对方问“能告诉我您的姓吗？”，最合适的接续是 A“要不要我拼一下？”，因为姓氏常需要拼写确认。",
+      "type": "情景应答",
+      "traps": "B“你喜欢我的姓吗”答非所问；C“那怎么说”是询问说法，不合语境。"
+    },
+    {
+      "no": 2,
+      "question": "This plant looks dead.",
+      "options": [
+        "It's in the garden.",
+        "It only needs some water.",
+        "It's sleeping."
+      ],
+      "correct_index": 1,
+      "correct_answer": "It only needs some water.",
+      "analysis": "“这植物看起来死了。”B“它只是需要点水”是对植物状态的合理判断。",
+      "type": "情景应答",
+      "traps": "A“它在花园里”答非所问；C“它在睡觉”把植物拟人化，不合常理。"
+    },
+    {
+      "no": 3,
+      "question": "I hope it doesn't rain.",
+      "options": [
+        "Of course not.",
+        "Will it be wet?",
+        "So do I."
+      ],
+      "correct_index": 2,
+      "correct_answer": "So do I.",
+      "analysis": "“我希望别下雨。”对方回应 So do I “我也是”，用 So + 助动词 + 主语表示“我也这样想”。",
+      "type": "情景应答",
+      "traps": "Of course not 回应请求；Will it be wet? 是反问，不表示同感。"
+    },
+    {
+      "no": 4,
+      "question": "Are you going to come inside soon?",
+      "options": [
+        "For ever.",
+        "Not long.",
+        "In a minute."
+      ],
+      "correct_index": 2,
+      "correct_answer": "In a minute.",
+      "analysis": "“你很快就进来吗？”In a minute “马上”是时间上的回答，符合 Are you going to come inside soon?",
+      "type": "情景应答",
+      "traps": "For ever 是“永远”，不合；Not long 通常说 It won't be long，且与 soon 的提问搭配弱。"
+    },
+    {
+      "no": 5,
+      "question": "Who gave you this book, Lucy?",
+      "options": [
+        "I bought it.",
+        "For my birthday.",
+        "My uncle was."
+      ],
+      "correct_index": 0,
+      "correct_answer": "I bought it.",
+      "analysis": "“谁给你的这本书，Lucy？”——回答“我自己买的”I bought it. 说明来源。",
+      "type": "情景应答",
+      "traps": "For my birthday 只说明场合，没回答 who；My uncle was 用 was 指人，语法不完整（应为 My uncle did / It was my uncle）。"
+    },
+    {
+      "no": 6,
+      "question": "Shall we go out for pizza tonight?",
+      "options": [
+        "I know that.",
+        "It's very good.",
+        "I'm too tired."
+      ],
+      "correct_index": 2,
+      "correct_answer": "I'm too tired.",
+      "analysis": "“今晚出去吃披萨吗？”I'm too tired. “我太累了”是合理的婉拒。",
+      "type": "情景应答",
+      "traps": "It's very good 是对食物的评价，不回应提议；I know that 与提议无关。"
+    },
+    {
+      "no": 7,
+      "question": "Do you mind if I come too?",
+      "options": [
+        "That's fine!",
+        "I'd like to.",
+        "I don't know if I can."
+      ],
+      "correct_index": 0,
+      "correct_answer": "That's fine!",
+      "analysis": "“我也来可以吗？”That's fine! “没问题”表示同意。",
+      "type": "情景应答",
+      "traps": "I'd like to 是表达自己想要，不是同意对方；I don't know if I can 是犹豫，语义不合。"
+    },
+    {
+      "no": 8,
+      "question": "There's someone at the door.",
+      "options": [
+        "Can I help you? ",
+        "Well, go and answer it then.",
+        "He's busy at the moment."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Well, go and answer it then.",
+      "analysis": "“门口有人。”Well, go and answer it then. “那你去开门呀”是符合逻辑的回应。",
+      "type": "情景应答",
+      "traps": "Can I help you? 是对门外的人说的，不是对屋里人说的；He's busy 与 the door 不搭配。"
+    },
+    {
+      "no": 9,
+      "question": "How much butter do I need for this cake?",
+      "options": [
+        "I'd like one.",
+        "I'll use some.",
+        "I'm not sure."
+      ],
+      "correct_index": 2,
+      "correct_answer": "I'm not sure.",
+      "analysis": "“这个蛋糕要多少黄油？”I'm not sure. “我不确定”是最自然的回答，因为说话人不确定用量。",
+      "type": "情景应答",
+      "traps": "I'd like one 中的 one 指蛋糕而非数量；I'll use some 没有回答 how much。"
+    },
+    {
+      "no": 10,
+      "question": "How long are you here for?",
+      "options": [
+        "Since last week.",
+        "Ten days ago.",
+        "Till tomorrow."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Till tomorrow.",
+      "analysis": "“你在这儿待多久？”Till tomorrow. “到明天”回答持续时间。",
+      "type": "情景应答",
+      "traps": "Since last week 回答“从什么时候开始”（需现在完成时）；Ten days ago 回答“多久以前”。"
+    },
+    {
+      "no": 11,
+      "question": "Have you guys had enough to eat?",
+      "options": [
+        "That's all right.",
+        "Is there any more rice?",
+        "It's not the right time."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Is there any more rice?",
+      "analysis": "“你们吃够了吗？”Is there any more rice? “还有米饭吗”暗示还想吃，是合理的接续。",
+      "type": "情景应答",
+      "traps": "That's all right 用于回应道歉/感谢；It's not the right time 与吃饭无关。"
+    },
+    {
+      "no": 12,
+      "question": "That's my coat over there.",
+      "options": [
+        "Will you take it off?",
+        "No, you haven't.",
+        "Here you are."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Here you are.",
+      "analysis": "“那边是我的外套。”——递东西时的 Here you are. “给你”表示把外套递给对方。",
+      "type": "情景应答",
+      "traps": "Will you take it off? 是让脱掉外套，不合；No, you haven't 是否定完成时，不合语境。"
+    },
+    {
+      "no": 13,
+      "question": "Let's go by bus.",
+      "options": [
+        "The train was expensive.",
+        "We'll buy a ticket.",
+        "It'll take too long."
+      ],
+      "correct_index": 2,
+      "correct_answer": "It'll take too long.",
+      "analysis": "“我们坐公交去吧。”It'll take too long. “那要花太久”是反对理由，符合回应提议。",
+      "type": "情景应答",
+      "traps": "The train was expensive 跑题（说的是火车）；We'll buy a ticket 是同意，但语义不如 C 自然回应 Let's go by bus。"
+    },
+    {
+      "no": 14,
+      "question": "Do you know my brother Charlie?",
+      "options": [
+        "Sorry, he's not here.",
+        "I don't think I do.",
+        "I know."
+      ],
+      "correct_index": 1,
+      "correct_answer": "I don't think I do.",
+      "analysis": "“你认识我哥哥 Charlie 吗？”I don't think I do. “我想我不认识”是标准回答。",
+      "type": "情景应答",
+      "traps": "Sorry, he's not here 是找人的回答；I know 后缺宾语，语法不完整。"
+    },
+    {
+      "no": 15,
+      "question": "Would you like some ice in your drink or not?",
+      "options": [
+        "I hope so.",
+        "Yes, I shall.",
+        "I don't mind."
+      ],
+      "correct_index": 2,
+      "correct_answer": "I don't mind.",
+      "analysis": "“饮料里要加冰吗？”I don't mind. “我不介意/随便”表示都可以，回应 or not 的选择。",
+      "type": "情景应答",
+      "traps": "Yes, I shall 是将来时，不用于这种选择问句；I hope so 表示希望，不合。"
+    },
+    {
+      "no": 16,
+      "question": "I hope I haven't ...... you any trouble by changing the arrangements.",
+      "options": [
+        "put",
+        "caused",
+        "made",
+        "done"
+      ],
+      "correct_index": 1,
+      "correct_answer": "caused",
+      "analysis": "cause sb trouble 是固定搭配“给某人添麻烦”，I haven't caused you any trouble 我有没有给你添麻烦。",
+      "type": "词汇/搭配",
+      "traps": "make trouble 是“制造麻烦/闹事”，不接 you；put/done 不与 trouble 构成此搭配。"
+    },
+    {
+      "no": 17,
+      "question": "The floor is wet: don't run or you might ...... !",
+      "options": [
+        "stoop",
+        "spill",
+        "slip",
+        "spin"
+      ],
+      "correct_index": 2,
+      "correct_answer": "slip",
+      "analysis": "地面湿，别跑，否则会 slip “滑倒”。",
+      "type": "词汇",
+      "traps": "stoop 弯腰；spill 洒出；spin 旋转，都不符合“地滑会摔”的语境。"
+    },
+    {
+      "no": 18,
+      "question": "When you come to my house, ...... your camera with you. ",
+      "options": [
+        "take",
+        "show",
+        "fetch",
+        "bring"
+      ],
+      "correct_index": 3,
+      "correct_answer": "bring",
+      "analysis": "bring 表示“带来”（从别处带到说话人这里），When you come to my house, bring your camera. 来我家时带上相机。",
+      "type": "词汇",
+      "traps": "take 是“带走”（从说话人这里拿到别处）；fetch 是“去取来”；show 是“展示”。"
+    },
+    {
+      "no": 19,
+      "question": "Paul arrived at the shop ....... as the manager was closing for the day.",
+      "options": [
+        "even",
+        "just",
+        "still",
+        "right"
+      ],
+      "correct_index": 1,
+      "correct_answer": "just",
+      "analysis": "just as “正当……的时候”，Paul arrived just as the manager was closing for the day. “Paul 到的时候经理正要关门”。",
+      "type": "副词",
+      "traps": "even/still 不与 as 构成此结构；right as 非标准搭配。"
+    },
+    {
+      "no": 20,
+      "question": "I would ...... to stay at home and relax for a change.",
+      "options": [
+        "rather",
+        "better",
+        "prefer",
+        "enjoy"
+      ],
+      "correct_index": 2,
+      "correct_answer": "prefer",
+      "analysis": "would prefer to do sth “更愿意做某事”，I would prefer to stay at home. 我宁愿待在家里。",
+      "type": "句型",
+      "traps": "would rather 后接动词原形（would rather stay），不能接 to；would better 应为 had better；would enjoy 后接 doing。"
+    },
+    {
+      "no": 21,
+      "question": "Is there ...... of food for everyone?",
+      "options": [
+        "adequate",
+        "enough",
+        "sufficient",
+        "plenty"
+      ],
+      "correct_index": 3,
+      "correct_answer": "plenty",
+      "analysis": "plenty of 后接不可数名词 food，Is there plenty of food for everyone? 食物够大家吃吗？",
+      "type": "词汇/语法",
+      "traps": "enough 要后置修饰名词（enough food）或单独用；adequate/sufficient 是形容词，需说 adequate food，不能说 … of food。"
+    },
+    {
+      "no": 22,
+      "question": "Lily says she's happy at school but she's ...... complaining.",
+      "options": [
+        "rarely",
+        "sometimes",
+        "always",
+        "often"
+      ],
+      "correct_index": 2,
+      "correct_answer": "always",
+      "analysis": "always complaining “总是抱怨”，结合 but 的转折：她说在学校开心，却总在抱怨。always 与现在进行时连用表“老是”。",
+      "type": "副词/语义",
+      "traps": "rarely 与 but 的转折逻辑相反；sometimes/often 语气不如 always 贴合“说开心却总抱怨”的矛盾。"
+    },
+    {
+      "no": 23,
+      "question": "...... the step when you go in.",
+      "options": [
+        "Consider",
+        "Mind",
+        "Attend",
+        "Look"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Mind",
+      "analysis": "Mind the step “小心台阶”，Mind 用于提醒注意。",
+      "type": "词汇/搭配",
+      "traps": "Consider 是“考虑”，Attend 后接 to，Look 后接 at，都不直接接 the step 表提醒。"
+    },
+    {
+      "no": 24,
+      "question": "...... stay the night if it's too difficult to get home.",
+      "options": [
+        "At all costs",
+        "By all means",
+        "In all",
+        "On the whole"
+      ],
+      "correct_index": 1,
+      "correct_answer": "By all means",
+      "analysis": "By all means “当然可以、尽管”，By all means stay the night. 当然可以留下来过夜。",
+      "type": "固定短语",
+      "traps": "At all costs 是“不惜一切代价”；In all 是“总共”；On the whole 是“总的来说”。"
+    },
+    {
+      "no": 25,
+      "question": "No ...... Hannah is happy when you think how many prizes she has won recently.",
+      "options": [
+        "surprise",
+        "problem",
+        "question",
+        "wonder"
+      ],
+      "correct_index": 3,
+      "correct_answer": "wonder",
+      "analysis": "No wonder “难怪”，No wonder Hannah is happy… 难怪 Hannah 这么开心……",
+      "type": "固定句型",
+      "traps": "No surprise 要加 It's；No problem 不用于此句；No question 是“毫无疑问”，语义不合。"
+    }
+  ]
+}

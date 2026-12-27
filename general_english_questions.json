@@ -1,0 +1,380 @@
+{
+  "test": {
+    "name": "Test your English - 成人学习者 (General English)",
+    "url": "https://www.cambridgeenglish.cn/test-your-english/general-english/",
+    "total": 25,
+    "bands": 9
+  },
+  "questions": [
+    {
+      "no": 1,
+      "question": "Can I park here?",
+      "options": [
+        "Sorry, I did that.",
+        "It's the same place.",
+        "Only for half an hour."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Only for half an hour.",
+      "analysis": "问句在问“这里可以停车吗？”，需要给出与停车相关的回答。A 和 B 都不接停车话题，只有 C“只能停半小时”是在说明停车规则，直接回答了 Can I park here?。",
+      "type": "情景应答",
+      "traps": "常见错选 A：把 Sorry 当成礼貌回应，其实 Sorry, I did that 意思是“抱歉，那是我干的”，与问路/问停车无关。"
+    },
+    {
+      "no": 2,
+      "question": "What colour will you paint the children's bedroom?",
+      "options": [
+        "I hope it was right.",
+        "We can't decide.",
+        "It wasn't very difficult."
+      ],
+      "correct_index": 1,
+      "correct_answer": "We can't decide.",
+      "analysis": "“孩子的卧室要刷什么颜色？”需要回答“选了什么颜色/还没定”。B“我们还没决定”正好回应，其余两项与颜色无关。",
+      "type": "情景应答",
+      "traps": "易错 A：I hope it was right 是“希望那是对的”，属于评价过去的事，不回答颜色选择。"
+    },
+    {
+      "no": 3,
+      "question": "I can't understand this email.",
+      "options": [
+        "Would you like some help?",
+        "Don't you know?",
+        "I suppose you can."
+      ],
+      "correct_index": 0,
+      "correct_answer": "Would you like some help?",
+      "analysis": "“我看不懂这封邮件”是在求助，最好的回应是主动提供帮助 A“需要帮忙吗？”。",
+      "type": "情景应答",
+      "traps": "B“你不知道吗”带反问/不耐烦语气，不是合适的应答；C 语义不通。"
+    },
+    {
+      "no": 4,
+      "question": "I'd like two tickets for tomorrow night.",
+      "options": [
+        "How much did you pay?",
+        "Afternoon and evening.",
+        "I'll just check for you."
+      ],
+      "correct_index": 2,
+      "correct_answer": "I'll just check for you.",
+      "analysis": "在售票窗口说“我要两张明晚的票”，工作人员最自然的回应是 C“我帮您查一下”，表示去核实票务。",
+      "type": "情景应答",
+      "traps": "B“下午和晚上”在纠正时间，与 tomorrow night 冲突；A“你付了多少钱”是反过来提问，不合语境。"
+    },
+    {
+      "no": 5,
+      "question": "Shall we go to the gym now?",
+      "options": [
+        "I'm too tired.",
+        "It's very good.",
+        "Not at all."
+      ],
+      "correct_index": 0,
+      "correct_answer": "I'm too tired.",
+      "analysis": "“Shall we go to the gym now?”是提议一起去健身房，A“我太累了”是合理的婉拒/说明，符合提议类应答。",
+      "type": "情景应答",
+      "traps": "C Not at all 用来回应感谢或道歉，不接提议。"
+    },
+    {
+      "no": 6,
+      "question": "His eyes were ...... bad that he couldn't read the number plate of the car in front.",
+      "options": [
+        "such",
+        "too",
+        "so",
+        "very"
+      ],
+      "correct_index": 2,
+      "correct_answer": "so",
+      "analysis": "so + 形容词 + that 结构表示“如此……以至于”。His eyes were so bad that… “他的视力差到看不清前车牌”。",
+      "type": "语法",
+      "traps": "such 后接名词（such bad eyes）；too 要用 too…to 结构（too bad to read）；very 不能与 that 搭配构成结果从句。"
+    },
+    {
+      "no": 7,
+      "question": "The company needs to decide ...... and for all what its position is on this point.",
+      "options": [
+        "here",
+        "once",
+        "first",
+        "finally"
+      ],
+      "correct_index": 1,
+      "correct_answer": "once",
+      "analysis": "once and for all 是固定短语“一劳永逸地、彻底地”，decide once and for all 表示“彻底定下来”。",
+      "type": "词汇/固定搭配",
+      "traps": "first and for all / here and for all 都不是固定搭配；finally 不与 and for all 连用。"
+    },
+    {
+      "no": 8,
+      "question": "Don't put your cup on the ...... of the table – someone will knock it off.",
+      "options": [
+        "outside",
+        "edge",
+        "boundary",
+        "border"
+      ],
+      "correct_index": 1,
+      "correct_answer": "edge",
+      "analysis": "桌子的“边缘”用 edge（桌沿）。put the cup on the edge of the table 杯子放桌沿会被碰掉。",
+      "type": "词汇/搭配",
+      "traps": "boundary 指抽象边界（如国界），border 指领土/国家边界，outside 是“外部”，都不指物件的沿。"
+    },
+    {
+      "no": 9,
+      "question": "I'm sorry - I didn't ...... to disturb you.",
+      "options": [
+        "hope",
+        "think",
+        "mean",
+        "suppose"
+      ],
+      "correct_index": 2,
+      "correct_answer": "mean",
+      "analysis": "I didn't mean to disturb you 是固定表达“我不是故意打扰你的”，mean to do 表示“打算/有意做”。",
+      "type": "词汇/搭配",
+      "traps": "think/suppose 后接 to do 时不表示“故意”，hope 不用于此结构。"
+    },
+    {
+      "no": 10,
+      "question": "The singer ended the concert ...... her most popular song.",
+      "options": [
+        "by",
+        "with",
+        "in",
+        "as"
+      ],
+      "correct_index": 1,
+      "correct_answer": "with",
+      "analysis": "end with sth 表示“以……结束”，The singer ended the concert with her most popular song = 用最流行的歌收尾。",
+      "type": "介词/搭配",
+      "traps": "end by 后接动名词（ended by singing）；end in 表示“以……结局”（结果）；end as 表身份。"
+    },
+    {
+      "no": 11,
+      "question": "Would you mind ...... these plates a wipe before putting them in the cupboard?",
+      "options": [
+        "making",
+        "doing",
+        "getting",
+        "giving"
+      ],
+      "correct_index": 3,
+      "correct_answer": "giving",
+      "analysis": "Would you mind + doing…？“你介意……吗？”mind 后必须接动名词 giving；give these plates a wipe 也是固定搭配“把盘子擦一下”。",
+      "type": "语法/固定句型",
+      "traps": "mind to do 是语法错误；其余动名词与 a wipe 搭配不当。"
+    },
+    {
+      "no": 12,
+      "question": "I was looking forward ...... at the new restaurant, but it was closed.",
+      "options": [
+        "to eat",
+        "to have eaten",
+        "to eating",
+        "eating"
+      ],
+      "correct_index": 2,
+      "correct_answer": "to eating",
+      "analysis": "look forward to + doing 表示“期待做某事”，to 是介词，后接动名词 eating。",
+      "type": "语法/介词+动名词",
+      "traps": "选 to eat 是误把 to 当不定式符号；to have eaten 是完成式，与语境（还没去成）不符。"
+    },
+    {
+      "no": 13,
+      "question": "...... tired Melissa is when she gets home from work, she always makes time to say goodnight to the children.",
+      "options": [
+        "Whatever",
+        "No matter how",
+        "However much",
+        "Although"
+      ],
+      "correct_index": 1,
+      "correct_answer": "No matter how",
+      "analysis": "No matter how + 形容词 + 主语 + be… 表示“无论多么……”。No matter how tired Melissa is = 无论 Melissa 多累。",
+      "type": "连词/句型",
+      "traps": "Whatever 后接名词或从句；However much 后接不可数名词（much tired 不成立）；Although 后接完整分句且不与 is 倒装。"
+    },
+    {
+      "no": 14,
+      "question": "It was only ten days ago ...... she started her new job.",
+      "options": [
+        "then",
+        "since",
+        "after",
+        "that"
+      ],
+      "correct_index": 3,
+      "correct_answer": "that",
+      "analysis": "It was … that … 是强调句型，此处强调时间 ten days ago：It was only ten days ago that she started her new job. “她开始新工作才十天”。",
+      "type": "句型/强调",
+      "traps": "since 要与完成时连用（It has been ten days since…）；then/after 不能构成此强调结构。"
+    },
+    {
+      "no": 15,
+      "question": "The shop didn't have the shoes I wanted, but they've ...... a pair specially for me.",
+      "options": [
+        "booked",
+        "ordered",
+        "commanded",
+        "asked"
+      ],
+      "correct_index": 1,
+      "correct_answer": "ordered",
+      "analysis": "商店没有我要的鞋，但他们特意为我“订购”了一双——order a pair “订一双”。",
+      "type": "词汇",
+      "traps": "book 是预订（票/座位）；command 是命令；ask 是询问/请求，不与 a pair 搭配。"
+    },
+    {
+      "no": 16,
+      "question": "Have you got time to discuss your work now or are you ...... to leave?",
+      "options": [
+        "thinking",
+        "round",
+        "planned",
+        "about"
+      ],
+      "correct_index": 3,
+      "correct_answer": "about",
+      "analysis": "be about to do sth 表示“正要、即将做某事”。are you about to leave? “你正要走吗？”",
+      "type": "固定搭配",
+      "traps": "thinking/planned 都需要接 of 或 to do 的不同结构，不能直接说 are you thinking to leave。"
+    },
+    {
+      "no": 17,
+      "question": "She came to live here ...... a month ago.",
+      "options": [
+        "quite",
+        "beyond",
+        "already",
+        "almost"
+      ],
+      "correct_index": 3,
+      "correct_answer": "almost",
+      "analysis": "almost a month ago “差不多一个月前”，almost 修饰时间长度，表示“将近”。",
+      "type": "副词",
+      "traps": "quite a month 不成立；already 要用于完成时；beyond a month ago 不搭配。"
+    },
+    {
+      "no": 18,
+      "question": "Once the plane is in the air, you can ...... your seat belts if you wish.",
+      "options": [
+        "undress",
+        "unfasten",
+        "unlock",
+        "untie"
+      ],
+      "correct_index": 1,
+      "correct_answer": "unfasten",
+      "analysis": "unfasten your seat belt 是“解开安全带”的标准说法，unfasten = 解开（扣子、带子）。",
+      "type": "词汇/搭配",
+      "traps": "undress 是脱衣服；unlock 是开锁；untie 是解开绳结（鞋带），都不与 seat belt 搭配。"
+    },
+    {
+      "no": 19,
+      "question": "I left my last job because I had no ...... to travel.",
+      "options": [
+        "place",
+        "position",
+        "opportunity",
+        "possibility"
+      ],
+      "correct_index": 2,
+      "correct_answer": "opportunity",
+      "analysis": "have no opportunity to do sth “没有机会做某事”，opportunity to travel 是固定用法。",
+      "type": "词汇/搭配",
+      "traps": "possibility 接 of doing 或 that 从句，不说 possibility to do；place/position 不表“机会”。"
+    },
+    {
+      "no": 20,
+      "question": "It wasn't a bad crash and ...... damage was done to my car.",
+      "options": [
+        "little",
+        "small",
+        "light",
+        "mere"
+      ],
+      "correct_index": 0,
+      "correct_answer": "little",
+      "analysis": "little damage 表示“很少的损坏”，little 修饰不可数名词且含否定意味（几乎没有）。",
+      "type": "语法/限定词",
+      "traps": "small/light 通常修饰可数或具体名词（a small amount of damage）；mere 是“仅仅”，语义不符。"
+    },
+    {
+      "no": 21,
+      "question": "I'd rather you ...... to her why we can't go.",
+      "options": [
+        "would explain",
+        "explained",
+        "to explain",
+        "will explain"
+      ],
+      "correct_index": 1,
+      "correct_answer": "explained",
+      "analysis": "I'd rather + 主语 + 过去式（虚拟语气），表示“我宁愿你……”。I'd rather you explained… = 我宁愿你解释一下。",
+      "type": "语法/虚拟语气",
+      "traps": "would rather 后接从句用过去式，不用 would explain/will explain；to explain 不能作从句谓语。"
+    },
+    {
+      "no": 22,
+      "question": "Before making a decision, the leader considered all ...... of the argument.",
+      "options": [
+        "sides",
+        "features",
+        "perspectives",
+        "shades"
+      ],
+      "correct_index": 0,
+      "correct_answer": "sides",
+      "analysis": "consider all sides of the argument “考虑争论的所有方面”，sides of an argument 是固定表达。",
+      "type": "词汇/搭配",
+      "traps": "perspectives 通常说 from different perspectives；features/shades 不与 argument 搭配。"
+    },
+    {
+      "no": 23,
+      "question": "This new printer is recommended as being ...... reliable.",
+      "options": [
+        "greatly",
+        "highly",
+        "strongly",
+        "readily"
+      ],
+      "correct_index": 1,
+      "correct_answer": "highly",
+      "analysis": "highly reliable 是固定搭配“非常可靠”，highly 常与评价性形容词连用（highly recommended）。",
+      "type": "副词/搭配",
+      "traps": "greatly 多修饰动词/分词；strongly 多与动词连用（strongly recommend）；readily 是“容易地、乐意地”。"
+    },
+    {
+      "no": 24,
+      "question": "When I realised I had dropped my gloves, I decided to ...... my steps.",
+      "options": [
+        "retrace",
+        "regress",
+        "resume",
+        "return"
+      ],
+      "correct_index": 0,
+      "correct_answer": "retrace",
+      "analysis": "retrace one's steps 是固定搭配“原路返回、沿原路折回”。丢掉手套后决定 retrace my steps 回去找。",
+      "type": "词汇",
+      "traps": "return 需接 to；resume 是“继续”；regress 是“倒退”，不接 steps。"
+    },
+    {
+      "no": 25,
+      "question": "Anne's house is somewhere in the ...... of the railway station.",
+      "options": [
+        "region",
+        "quarter",
+        "vicinity",
+        "district"
+      ],
+      "correct_index": 2,
+      "correct_answer": "vicinity",
+      "analysis": "in the vicinity of “在……附近”，是固定短语，等于 near。",
+      "type": "词汇/搭配",
+      "traps": "region 指较大区域（地区）；quarter 指城市街区；district 指行政区，都不与 in the … of the station 这种“附近”表达对应。"
+    }
+  ]
+}

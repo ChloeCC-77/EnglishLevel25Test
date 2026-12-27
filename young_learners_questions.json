@@ -1,0 +1,268 @@
+{
+  "test": {
+    "name": "Test your English - 剑桥少儿英语 (Young Learners)",
+    "url": "https://www.cambridgeenglish.cn/test-your-english/young-learners/",
+    "total": 15,
+    "bands": 3
+  },
+  "questions": [
+    {
+      "no": 1,
+      "question": "Choose your answer",
+      "image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/1.jpg",
+      "image_alt": "A banana on a green background",
+      "options": [
+        "This is blue",
+        "This is yellow",
+        "This is red"
+      ],
+      "correct_index": 1,
+      "correct_answer": "This is yellow",
+      "analysis": "图片是一根香蕉，香蕉是黄色的，所以选 This is yellow。",
+      "type": "看图选词",
+      "traps": "blue 蓝色、red 红色都是颜色词，但不符合图片。先认颜色词：yellow 黄、blue 蓝、red 红。"
+    },
+    {
+      "no": 2,
+      "question": "Choose your answer",
+      "image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/2.jpg",
+      "image_alt": "Two birds on a green background",
+      "options": [
+        "These are bees.",
+        "These are bears.",
+        "These are birds."
+      ],
+      "correct_index": 2,
+      "correct_answer": "These are birds.",
+      "analysis": "图片是两只小鸟，birds 是 bird 的复数，所以选 These are birds. “这些是鸟。”",
+      "type": "看图选词",
+      "traps": "bees 蜜蜂、bears 熊，与图片不符；注意 These are + 复数名词。"
+    },
+    {
+      "no": 3,
+      "question": "Choose your answer",
+      "image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/3.jpg",
+      "image_alt": "A tree in rainy weather",
+      "options": [
+        "It's a sunny day.",
+        "It's a rainy day.",
+        "It's a windy day."
+      ],
+      "correct_index": 1,
+      "correct_answer": "It's a rainy day.",
+      "analysis": "图片中在下雨（有雨滴），所以是 It's a rainy day. “今天是个雨天。”",
+      "type": "看图选词",
+      "traps": "sunny 晴朗、windy 刮风；rainy 由 rain + y 构成，表示“下雨的”。"
+    },
+    {
+      "no": 4,
+      "question": "Did you enjoy the party, Clare?",
+      "options": [
+        "Yes, me too.",
+        "Yes, you did.",
+        "Yes, very much."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Yes, very much.",
+      "analysis": "“你玩得开心吗？”回答 Yes, very much. “是的，非常开心。”very much 表示程度。",
+      "type": "情景对话",
+      "traps": "me too 是“我也是”，不能回答 Did you…；Yes, you did 是“是的，你做了”，人称错了。"
+    },
+    {
+      "no": 5,
+      "question": "What's your new teacher like, Carla?",
+      "options": [
+        "She teaches us English and music.",
+        "She likes playing table tennis.",
+        "She's very nice and friendly."
+      ],
+      "correct_index": 2,
+      "correct_answer": "She's very nice and friendly.",
+      "analysis": "“你的新老师怎么样？”问的是老师的性格/人好不好，She's very nice and friendly. “她很好很友善”正好回答 What's … like。",
+      "type": "情景对话",
+      "traps": "teaches… 是“教什么”；likes playing… 是“喜欢什么”；What's sb like 问的是“人怎么样”，不是职业或爱好。"
+    },
+    {
+      "no": 6,
+      "question": "I love this photo of your family, David!",
+      "options": [
+        "Yes, please!",
+        "If you like!",
+        "So do I!"
+      ],
+      "correct_index": 2,
+      "correct_answer": "So do I!",
+      "analysis": "“我喜欢你全家的这张照片！”表示同感用 So do I! “我也喜欢！”",
+      "type": "情景对话",
+      "traps": "Yes, please 用于请求；If you like 是“如果你喜欢”，都不表示赞同对方的感受。"
+    },
+    {
+      "no": 7,
+      "question": "Choose the answer for 7",
+      "options": [
+        "was",
+        "be",
+        "are"
+      ],
+      "correct_index": 2,
+      "correct_answer": "are",
+      "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>",
+      "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg",
+      "passage_id": "moonText",
+      "analysis": "If there ___ no clouds “如果没有云”，there be 句型的 be 要与后面的复数 clouds 一致，用 are。",
+      "type": "语法/be动词",
+      "traps": "was 是单数过去式；be 是原形，不能直接用在 there 后。"
+    },
+    {
+      "no": 8,
+      "question": "Choose the answer for 8",
+      "options": [
+        "of",
+        "for",
+        "from"
+      ],
+      "correct_index": 0,
+      "correct_answer": "of",
+      "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>",
+      "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg",
+      "passage_id": "moonText",
+      "analysis": "other kinds ___ weather “其他种类的天气”，用 of 表示所属：“……的种类”。",
+      "type": "语法/介词",
+      "traps": "for 表示“为了”，from 表示“来自”，都不表示“种类 of”。"
+    },
+    {
+      "no": 9,
+      "question": "Choose the answer for 9",
+      "options": [
+        "took",
+        "take",
+        "taken"
+      ],
+      "correct_index": 2,
+      "correct_answer": "taken",
+      "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>",
+      "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg",
+      "passage_id": "moonText",
+      "analysis": "rockets have ___ astronauts there “火箭已经把宇航员送到那里了”，have + 过去分词构成现在完成时，take 的过去分词是 taken。",
+      "type": "语法/时态",
+      "traps": "took 是过去式；take 是原形，都不能跟在 have 后面。"
+    },
+    {
+      "no": 10,
+      "question": "Choose the answer for 10",
+      "options": [
+        "whose",
+        "that",
+        "what"
+      ],
+      "correct_index": 1,
+      "correct_answer": "that",
+      "passage": "<p>Look up at the sky when it's dark. If there <span class=\"yl-gap-marker\">7</span> no clouds, you will see the moon. There is no sound, air, wind or other kinds <span class=\"yl-gap-marker\">8</span> weather on the moon. Tourists can't visit the moon yet, but rockets have <span class=\"yl-gap-marker\">9</span> astronauts there. The first person <span class=\"yl-gap-marker\">10</span> walked on the moon was Neil Armstrong in 1969.</p>",
+      "passage_image": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/7.jpg",
+      "passage_id": "moonText",
+      "analysis": "The first person ___ walked on the moon “第一个在月球上行走的人”，先行词指人且在从句中作主语，用 that（也可用 who）。",
+      "type": "语法/定语从句",
+      "traps": "whose 表所属“谁的”；what 不引导定语从句，也不能作关系代词指人。"
+    },
+    {
+      "no": 11,
+      "question": "Where's Dad now?",
+      "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q11.mp3",
+      "options": [
+        "Living room",
+        "Bathroom",
+        "Kitchen"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Kitchen",
+      "option_images": [
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/11.1.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/11.2.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/11.3.jpg"
+      ],
+      "analysis": "听录音问的是 Where's Dad now? “爸爸现在在哪？”录音内容指向厨房，所以选 Kitchen。",
+      "type": "听力/图片选择",
+      "traps": "Living room 客厅、Bathroom 浴室是干扰项；听的时候抓住地点词。"
+    },
+    {
+      "no": 12,
+      "question": "What will Natalie wear to the party?",
+      "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q12.mp3",
+      "options": [
+        "Jeans and patterned top",
+        "Blue skirt and white top",
+        "Jeans and white top"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Jeans and patterned top",
+      "option_images": [
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/12.1.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/12.2.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/12.3.jpg"
+      ],
+      "analysis": "“Natalie 会穿什么去派对？”录音答案是 Jeans and patterned top “牛仔裤和带图案的上衣”。",
+      "type": "听力/图片选择",
+      "traps": "Blue skirt and white top、Jeans and white top 是录音里出现过的干扰组合，要注意听清“带图案”这个词。"
+    },
+    {
+      "no": 13,
+      "question": "What's Ellie doing now?",
+      "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q13.mp3",
+      "options": [
+        "Playing piano",
+        "Using computer",
+        "Doing homework"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Doing homework",
+      "option_images": [
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/13.1.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/13.2.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/13.3.jpg"
+      ],
+      "analysis": "“Ellie 现在在做什么？”录音答案是 Doing homework “做作业”。",
+      "type": "听力/图片选择",
+      "traps": "Playing piano 弹钢琴、Using computer 用电脑是听到的其他动作；现在进行时 be doing 是关键词。"
+    },
+    {
+      "no": 14,
+      "question": "What's the girl's favourite birthday present?",
+      "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q14.mp3",
+      "options": [
+        "Robot",
+        "Mobile phone",
+        "Bicycle"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Robot",
+      "option_images": [
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/14.1.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/14.2.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/14.3.jpg"
+      ],
+      "analysis": "“女孩最喜欢的生日礼物是什么？”录音答案是 Robot 机器人。",
+      "type": "听力/图片选择",
+      "traps": "Mobile phone 手机、Bicycle 自行车是干扰项；注意 favourite 这个词之后才是答案。"
+    },
+    {
+      "no": 15,
+      "question": "What time is the football match?",
+      "audio": "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/q15.mp3",
+      "options": [
+        "Clock option 1",
+        "Clock option 2",
+        "Clock option 3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Clock option 3",
+      "option_images": [
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/15.1.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/15.2.jpg",
+        "https://prd-swp-le.s3.eu-west-1.amazonaws.com/tye/yl-assets/15.3.jpg"
+      ],
+      "analysis": "“足球比赛几点开始？”录音答案是 Clock option 3（第三个钟面）。",
+      "type": "听力/图片选择",
+      "traps": "要听清时间表达（如 half past…、… o'clock），再对照选项钟面。"
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "test": {
+    "name": "Test your English - 商务英语 (Business)",
+    "url": "https://www.cambridgeenglish.cn/test-your-english/business/",
+    "total": 25,
+    "bands": 6
+  },
+  "questions": [
+    {
+      "no": 1,
+      "question": "Why is the HR department sending this email?",
+      "stimulus_html": "<div class=\"business-stimulus\"><p><strong>To:</strong> All staff</p><p><strong>From:</strong> HR Department</p><hr><p>Please remember that your manager must agree to any holiday dates before you complete a form.</p></div>",
+      "options": [
+        "to ask staff for some information",
+        "to explain how something is done",
+        "to tell managers about a problem"
+      ],
+      "correct_index": 1,
+      "correct_answer": "to explain how something is done",
+      "analysis": "邮件开头说“请记住，在填写表格之前，假期日期必须得到经理同意”，是在说明请假流程怎么走，所以选 to explain how something is done。",
+      "type": "阅读/主旨",
+      "traps": "to ask staff for some information 是要信息；to tell managers about a problem 是向经理反映问题，邮件都不是这两个目的。"
+    },
+    {
+      "no": 2,
+      "question": "Finefoods requires an agent to:",
+      "stimulus_html": "<div class=\"business-stimulus\"><p><strong>Job opportunity:</strong> FINEFOODS</p><p><strong>Description:</strong><br>Agent required for nationwide distribution. Some experience in food retail an advantage. Refrigerated van provided.</p></div>",
+      "options": [
+        "own a suitable vehicle for delivery.",
+        "be a specialist in food distribution.",
+        "deliver goods all over the country."
+      ],
+      "correct_index": 2,
+      "correct_answer": "deliver goods all over the country.",
+      "analysis": "广告要求 Agent required for nationwide distribution “全国分销的代理”，即 deliver goods all over the country。",
+      "type": "阅读/细节",
+      "traps": "own a suitable vehicle 是干扰：广告说 Refrigerated van provided 车是公司提供的；be a specialist 与 Some experience … an advantage（经验加分，非必须）矛盾。"
+    },
+    {
+      "no": 3,
+      "question": "Staff should tell Jane Fellows",
+      "stimulus_html": "<div class=\"business-stimulus\"><p><strong>To:</strong> All staff</p><p><strong>Subject:</strong> Accounts Course</p><hr><p>Staff wishing to enrol for the Accounts course should contact Jane Fellows, who needs to know numbers.</p></div>",
+      "options": [
+        "how many people have enrolled for the course.",
+        "if they are interested in doing the course.",
+        "which of the courses they have decided to do."
+      ],
+      "correct_index": 1,
+      "correct_answer": "if they are interested in doing the course.",
+      "analysis": "原文 Staff wishing to enrol … should contact Jane Fellows, who needs to know numbers，意思是“想报名的人要联系她”，即 tell her if they are interested in doing the course。",
+      "type": "阅读/同义转述",
+      "traps": "how many people have enrolled 是 Jane 自己要知道的“数字”，不是员工该告诉她的内容；which of the courses 与 enrolled 不符。"
+    },
+    {
+      "no": 4,
+      "question": "Contact Neil Smith if you want to:",
+      "stimulus_html": "<div class=\"business-stimulus\"><p>Phone Neil Smith at our showroom for a free quotation, or to arrange a visit from our representative.</p></div>",
+      "options": [
+        "obtain information about the company’s prices.",
+        "arrange a visit to the showroom.",
+        "speak to a representative about special offers."
+      ],
+      "correct_index": 0,
+      "correct_answer": "obtain information about the company’s prices.",
+      "analysis": "Phone Neil Smith … for a free quotation 打电话是为了“免费报价”，即 obtain information about the company's prices。",
+      "type": "阅读/同义转述",
+      "traps": "arrange a visit to the showroom 错：原文是 arrange a visit from our representative（代表上门），不是去展厅；special offers 文中未提。"
+    },
+    {
+      "no": 5,
+      "question": "Choose the answer for 5",
+      "options": [
+        "departing",
+        "abandoning",
+        "defecting",
+        "withdrawing"
+      ],
+      "correct_index": 1,
+      "correct_answer": "abandoning",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "5 空所在句：existing customers seem to be ___ you for the competition “现有客户似乎正……你而转投竞争对手”。abandon you for the competition = 离你而去、另投对手。",
+      "type": "选词填空/搭配",
+      "traps": "departing 要用 departing from；defecting 需 to；withdrawing 需 from，都不能直接接 you for the competition。"
+    },
+    {
+      "no": 6,
+      "question": "Choose the answer for 6",
+      "options": [
+        "tastes",
+        "try",
+        "experiment",
+        "attempt"
+      ],
+      "correct_index": 1,
+      "correct_answer": "try",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "You can ___ your service for yourself “你可以亲自体验一下自己的服务”，try 与 your service 直接搭配。",
+      "type": "选词填空/搭配",
+      "traps": "tastes 是第三人称单数，主语 you 后不能用；experiment 要接 on/with；attempt 表示“试图”需 attempt to do。"
+    },
+    {
+      "no": 7,
+      "question": "Choose the answer for 7",
+      "options": [
+        "topics",
+        "subjects",
+        "headings",
+        "issues"
+      ],
+      "correct_index": 3,
+      "correct_answer": "issues",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "identify the ___ on which customers will form their judgement “找出客户用来判断你服务的那些关键点/议题”，issues 表示议题、问题。",
+      "type": "选词填空/搭配",
+      "traps": "topics 偏“话题”，subjects 偏“科目”，headings 是“标题”，都与 on which 判断依据的语境不合。"
+    },
+    {
+      "no": 8,
+      "question": "Choose the answer for 8",
+      "options": [
+        "outset",
+        "introduction",
+        "origin",
+        "foundation"
+      ],
+      "correct_index": 0,
+      "correct_answer": "outset",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "at the outset “在开始时、起初”，是固定短语。全句说“一开始不可能知道所有这些问题，更别说答案了”。",
+      "type": "选词填空/搭配",
+      "traps": "introduction/origin/foundation 都不能与 at the ___ 构成“起初”的固定表达（at the origin 指在原点）。"
+    },
+    {
+      "no": 9,
+      "question": "Choose the answer for 9",
+      "options": [
+        "danger",
+        "risk",
+        "peril",
+        "hazard"
+      ],
+      "correct_index": 1,
+      "correct_answer": "risk",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "your reputation is at risk “你的声誉有风险”，at risk 是固定短语。",
+      "type": "选词填空/搭配",
+      "traps": "danger 要说 in danger；peril 常说 in peril；hazard 是具体危险源，均不与 at 构成此固定搭配。"
+    },
+    {
+      "no": 10,
+      "question": "Choose the answer for 10",
+      "options": [
+        "going",
+        "passing",
+        "moving",
+        "travelling"
+      ],
+      "correct_index": 2,
+      "correct_answer": "moving",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "it's a ___ target: today's satisfied customer is tomorrow's bored one “这是一个不断变化移动的目标”——满足感会变，今天满意明天就腻，moving target 是固定比喻。",
+      "type": "选词填空/语义",
+      "traps": "going target 不搭配；passing/travelling 不用于此固定比喻。"
+    },
+    {
+      "no": 11,
+      "question": "Choose the answer for 11",
+      "options": [
+        "touches",
+        "hits",
+        "knocks",
+        "strikes"
+      ],
+      "correct_index": 1,
+      "correct_answer": "hits",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Crash Course in satisfying your customers</p><p>You suspect that your customers aren’t as happy as they once were. First, existing customers seem to be <span class=\"yl-gap-marker\">5</span> you for the competition almost as fast as you can get new ones. Second, your company has started to become the butt of bad jokes at conferences and in the press. So how do you set about measuring and improving your customers’ satisfaction?</p><p>It’s important to see things through their eyes. You can <span class=\"yl-gap-marker\">6</span> your service for yourself, or watch your customers using it. A further option is to carry out some qualitative research with your customers. Whichever way you choose, the objective is to identify the <span class=\"yl-gap-marker\">7</span> on which customers will form their judgement of your service, so you can frame your questions accordingly. It would be foolish to think you could know all of those questions, let alone their answers, at the <span class=\"yl-gap-marker\">8</span>.</p><p>But your reputation is at <span class=\"yl-gap-marker\">9</span> if you fail to deliver. Don’t embark on a customer-satisfaction exercise unless you are prepared to act on the results. If you ask people what they are unhappy about and then do nothing about it, you will leave them more disillusioned with you than ever. And remember that it’s a <span class=\"yl-gap-marker\">10</span> target: today’s satisfied customer is tomorrow’s bored one. A service level that <span class=\"yl-gap-marker\">11</span> the button today may be considered downright sloppy in six months’ time, such is the pace of change.</p><p>So keep saying to yourself, ‘Let’s find out where our performance falls below expectations, and then see what we can do about it.’</p></div></div>",
+      "passage_id": "customerSatisfaction",
+      "analysis": "A service level that hits the button today “今天达标/中上水平”，hit the button 在此表示“达到标准/恰到好处”，hits 与第三人称单数 a service level 一致。",
+      "type": "选词填空/搭配",
+      "traps": "touches/knocks/strikes 都不与 the button 构成“达到标准”的固定说法（hit the button 是固定短语）。"
+    },
+    {
+      "no": 12,
+      "question": "Choose the answer for 12",
+      "options": [
+        "ranges",
+        "spreads",
+        "distributes",
+        "expands"
+      ],
+      "correct_index": 0,
+      "correct_answer": "ranges",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "the workforce, which ___ from six apprentices to permanent employees “从六名学徒扩展到正式员工”，range from … to … 表示“从……到……（范围）”。",
+      "type": "选词填空/搭配",
+      "traps": "spreads/distributes 是“传播/分配”；expands 后接 to 但其主语不用于 range from … to 的范围表达。"
+    },
+    {
+      "no": 13,
+      "question": "Choose the answer for 13",
+      "options": [
+        "encourages",
+        "supports",
+        "promotes",
+        "rewards"
+      ],
+      "correct_index": 0,
+      "correct_answer": "encourages",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "Reid actively ___ employees to progress through the company “Reid 积极鼓励员工在公司内晋升”，encourage sb to do sth。",
+      "type": "选词填空/搭配",
+      "traps": "supports 要用 support sb in doing；promotes 是“提拔”，后不接 to progress（语义重复）；rewards 是“奖励”，后接 for。"
+    },
+    {
+      "no": 14,
+      "question": "Choose the answer for 14",
+      "options": [
+        "advanced",
+        "focused",
+        "worked",
+        "handled"
+      ],
+      "correct_index": 3,
+      "correct_answer": "handled",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "each new project … is ___ with the same dedication “每个新项目都以同样的投入去做”，be handled with 表示“以……方式处理”。",
+      "type": "选词填空/搭配",
+      "traps": "advanced/focused/worked 都不与 with the same dedication 构成“被处理/执行”的搭配。"
+    },
+    {
+      "no": 15,
+      "question": "Choose the answer for 15",
+      "options": [
+        "concerned",
+        "involved",
+        "preoccupied",
+        "committed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "involved",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "is ___ in the refurbishment of a major concert hall “目前参与一座大音乐厅的翻新”，be involved in 是固定搭配。",
+      "type": "选词填空/搭配",
+      "traps": "concerned/preoccupied 要接 with；committed 接 to，都不接 in。"
+    },
+    {
+      "no": 16,
+      "question": "Choose the answer for 16",
+      "options": [
+        "cost",
+        "budget",
+        "estimate",
+        "funding"
+      ],
+      "correct_index": 1,
+      "correct_answer": "budget",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "expected to be completed within ___ and on schedule “预计在预算内按期完成”，within budget 是固定短语“不超预算”。",
+      "type": "选词填空/搭配",
+      "traps": "within cost 不成立（应为 at cost）；within estimate/funding 非固定表达。"
+    },
+    {
+      "no": 17,
+      "question": "Choose the answer for 17",
+      "options": [
+        "collection",
+        "assortment",
+        "portfolio",
+        "accumulation"
+      ],
+      "correct_index": 2,
+      "correct_answer": "portfolio",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "project ___ includes numerous blue chip companies “项目组合（承接过的项目清单）包括众多蓝筹公司”，portfolio 可指“作品集/业务组合”。",
+      "type": "选词填空/搭配",
+      "traps": "collection/assortment/accumulation 都指实物或事物的“收集/积聚”，不用于项目业绩清单。"
+    },
+    {
+      "no": 18,
+      "question": "Choose the answer for 18",
+      "options": [
+        "off",
+        "on",
+        "over",
+        "out"
+      ],
+      "correct_index": 3,
+      "correct_answer": "out",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Reid Joinery - experts in wood</p><p>Reid Joinery was established by Gordon Reid 15 years ago as a small company specialising in wooden structures, from floors to staircases. Since then, we have evolved significantly.</p><p>We attribute our success to the dedication and expertise of our workforce, which <span class=\"yl-gap-marker\">12</span> from six apprentices to permanent employees who are highly qualified and experienced. Reid actively <span class=\"yl-gap-marker\">13</span> employees to progress through the company, and many of the current surveyors and site managers launched their careers on the Reid workshop floor.</p><p>Quality is at the forefront of Reid’s philosophy and each new project, whatever its size, is <span class=\"yl-gap-marker\">14</span> with the same dedication and completed to the highest quality standards. This enthusiasm is reflected in the numerous industry awards the company has received.</p><p>At present, Reid is <span class=\"yl-gap-marker\">15</span> in the refurbishment of a major concert hall in London, with particular responsibility for the stage and acoustic panels. This is our largest project to date, and is expected to be completed within <span class=\"yl-gap-marker\">16</span> and on schedule.</p><p>Reid’s varied project <span class=\"yl-gap-marker\">17</span> includes numerous blue chip companies, such as the BBC and Shell. Perhaps one of our most prestigious projects was restoration work we carried <span class=\"yl-gap-marker\">18</span> at Windsor Castle. However, our focus is not upon corporate clients alone: many private residences, too, have been refurbished for clients.</p></div></div>",
+      "passage_id": "reidJoinery",
+      "analysis": "restoration work we carried ___ at Windsor Castle “我们在温莎城堡开展的修复工程”，carry out 是固定短语“实施、开展”。",
+      "type": "选词填空/搭配",
+      "traps": "carry off 是“拿走/获胜”，carry on 是“继续”，carry over 是“结转/延续”，都不表示“实施工程”。"
+    },
+    {
+      "no": 19,
+      "question": "Choose the answer for 19",
+      "options": [
+        "managing",
+        "acting",
+        "conducting",
+        "running"
+      ],
+      "correct_index": 3,
+      "correct_answer": "running",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "competitors, which are currently ___ at a loss “目前正在亏损经营”，run at a loss 是固定表达，此处用 running（现在分词）。",
+      "type": "选词填空/搭配",
+      "traps": "managing/acting/conducting 都不与 at a loss 搭配；act at a loss 语义不通。"
+    },
+    {
+      "no": 20,
+      "question": "Choose the answer for 20",
+      "options": [
+        "statement",
+        "announcement",
+        "promise",
+        "undertaking"
+      ],
+      "correct_index": 0,
+      "correct_answer": "statement",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "its mission ___ “其使命宣言”，mission statement 是固定短语“使命宣言/宗旨说明”。",
+      "type": "选词填空/搭配",
+      "traps": "announcement 是“公告”；promise 是“承诺”；undertaking 是“承担的事/保证”，都不与 mission 构成固定术语。"
+    },
+    {
+      "no": 21,
+      "question": "Choose the answer for 21",
+      "options": [
+        "assess",
+        "value",
+        "reckon",
+        "figure"
+      ],
+      "correct_index": 0,
+      "correct_answer": "assess",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "to ___ his employees' training needs “评估员工的培训需求”，assess needs 是固定搭配“评估需求”。",
+      "type": "选词填空/搭配",
+      "traps": "value 是“估价/重视”；reckon 是“认为/估算”，后常接 that；figure 需接 out，都不直接接 needs。"
+    },
+    {
+      "no": 22,
+      "question": "Choose the answer for 22",
+      "options": [
+        "classified",
+        "recognised",
+        "identified",
+        "regarded"
+      ],
+      "correct_index": 1,
+      "correct_answer": "recognised",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "nationally ___ qualifications “国家认可的资格证书”，recognised 在此表示“被认可的”。",
+      "type": "选词填空/搭配",
+      "traps": "classified 是“保密/分类”，identified 是“被识别出”，regarded 要接 as，均不符合“国家认可”的语义。"
+    },
+    {
+      "no": 23,
+      "question": "Choose the answer for 23",
+      "options": [
+        "access",
+        "entrance",
+        "availability",
+        "admission"
+      ],
+      "correct_index": 0,
+      "correct_answer": "access",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "have ___ to training and good working conditions “能够获得培训和良好的工作条件”，have access to 是固定搭配“有机会使用/获得”。",
+      "type": "选词填空/搭配",
+      "traps": "entrance 是“入口”；availability 是“可用性”；admission 是“准许进入（场所）”，都不与 have … to training 搭配。"
+    },
+    {
+      "no": 24,
+      "question": "Choose the answer for 24",
+      "options": [
+        "ranks",
+        "statures",
+        "levels",
+        "positions"
+      ],
+      "correct_index": 2,
+      "correct_answer": "levels",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "staff at all ___ of the company “公司各个层级的员工”，at all levels 是固定短语。",
+      "type": "选词填空/搭配",
+      "traps": "ranks 是“军衔/行列”，要说 in the ranks；statures 是“身高/声望”；positions 是“职位”，不与 at all … 构成层级表达。"
+    },
+    {
+      "no": 25,
+      "question": "Choose the answer for 25",
+      "options": [
+        "seeming",
+        "showing",
+        "looking",
+        "appearing"
+      ],
+      "correct_index": 2,
+      "correct_answer": "looking",
+      "passage": "<div class=\"yl-reading-card\"><div class=\"yl-reading-text\"><p class=\"business-shared-title\">Business case study: OFC Co-operative</p><p class=\"business-shared-subtitle\">This week we take a look at the Scottish company, OFC Co-operative.</p><p>OFC Co-operative is a supplier of industrial chemicals and, in terms of job applications, it is currently one of the most popular employers in Aveburn. Unlike a number of its competitors, which are currently <span class=\"yl-gap-marker\">19</span> at a loss, OFC has reported its most successful year ever, mainly due to a major new contract early in the year. The company has plans to expand its core business in the coming year. A key factor in the company’s success has been its wish to create a highly skilled and motivated workforce, as highlighted in its mission <span class=\"yl-gap-marker\">20</span>.</p><p>One of Stewart Green’s first actions on becoming the new Managing Director last year was to <span class=\"yl-gap-marker\">21</span> his employees’ training needs. He then established a training programme to enable all staff to work towards nationally <span class=\"yl-gap-marker\">22</span> qualifications. The cost of this ambitious scheme was partially met by local enterprise agencies. Stewart said that motivating his staff was very important for him, adding, ‘As well as making sure employees have <span class=\"yl-gap-marker\">23</span> to training and good working conditions, I’ve tried to ensure that staff at all <span class=\"yl-gap-marker\">24</span> of the company are fully informed about the activities of the co-operative and are made to feel part of a unique organisation.’ The future of the company is <span class=\"yl-gap-marker\">25</span> good. Having invested in both training and new facilities, this co-operative is now a major supplier of premium products, not just in the UK, but throughout Europe.</p></div></div>",
+      "passage_id": "ofcCooperative",
+      "analysis": "The future of the company is ___ good “公司的未来看起来不错”，is looking good 是现在进行时表“看来”，looking 与 is 构成进行时。",
+      "type": "选词填空/搭配",
+      "traps": "seeming/showing/appearing 都不能与 is 构成 is looking good 这种固定说法；appearing 需接 to be。"
+    }
+  ]
+}
