@@ -98,6 +98,16 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .lvlbox .lvtag{font-size:12.5px;color:var(--muted);letter-spacing:.5px}
 .lvlbox .lvname{font-size:22px;font-weight:800;color:var(--brand2);margin:4px 0}
 .lvlbox .lvdesc{font-size:13.5px;color:#4a4450}
+.advice-card{margin-top:16px;border-radius:12px;padding:16px 18px;background:linear-gradient(135deg,#f7f9ff,#eef3ff);border:1px solid #c9d7f4}
+.advice-card .adv-tag{font-size:12.5px;color:var(--muted);letter-spacing:.5px}
+.advice-card .adv-title{font-size:18px;font-weight:800;color:#2448a6;margin:5px 0 2px}
+.advice-card .adv-sub{font-size:13.5px;color:#3a4a66;line-height:1.55}
+.advice-card .adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.advice-card .adv-item{background:#fff;border:1px solid #dbe4f6;border-radius:10px;padding:11px 12px}
+.advice-card .adv-item .k{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.advice-card .adv-item .v{font-size:15px;font-weight:800;color:#1c2745}
+.advice-card .adv-tip{margin-top:12px;background:#fff;border:1px solid #dbe4f6;border-radius:10px;padding:11px 13px;font-size:13px;color:#2a3450;line-height:1.6}
+.advice-card .adv-tip b{color:#2448a6}
 .wronglist{margin-top:18px}
 .wronglist h3{font-size:15px;margin:0 0 10px}
 .wq{border:1px solid var(--badline);background:#fffafa;border-radius:10px;padding:11px 13px;margin-bottom:9px;font-size:13.5px}
@@ -362,6 +372,94 @@ function testBand(key,score){
   for(const b of t.bands){ if(score>=b[0] && score<=b[1]) return b; }
   return t.bands[t.bands.length-1];
 }
+
+const ADVICE = {
+  general_english: {
+    1:{cefr:"低于 A2", ielts:"低于 4.0", bec:"低于 BEC Preliminary", exam:"低于 BEC 初级", tip:"基础还在形成中。建议从商务英语基础词汇和日常表达入手，先达到 A2，再考虑 BEC 初级。"},
+    2:{cefr:"A2", ielts:"3.5 – 4.0", bec:"低于 BEC Preliminary", exam:"A2 水平 / 接近 BEC 初级", tip:"已具备基础英语能力，尚未达到 BEC 初级。可继续巩固，逐步接触商务英语基础。"},
+    3:{cefr:"A2 – B1", ielts:"4.0 – 4.5", bec:"BEC Preliminary 预备", exam:"接近 BEC 初级", tip:"处于 A2 与 B1 之间，已接近 BEC 初级水平。建议系统补充商务词汇与邮件表达，备考 BEC Preliminary。"},
+    4:{cefr:"B1", ielts:"4.0 – 5.0", bec:"BEC Preliminary", exam:"BEC 初级", tip:"已达到 BEC 初级（B1）水平。建议系统备考 BEC Preliminary，熟悉商务场景与常用搭配。"},
+    5:{cefr:"B1 – B2", ielts:"5.0 – 5.5", bec:"BEC Preliminary – Vantage", exam:"BEC 初级 或 中级", tip:"介于 BEC 初级与中级之间。若想稳过，选择 BEC Preliminary；若听力阅读较强，可挑战 BEC Vantage。"},
+    6:{cefr:"B2", ielts:"5.5 – 6.5", bec:"BEC Vantage", exam:"BEC 中级", tip:"已达到 BEC 中级（B2）水平。建议备考 BEC Vantage，提升商务报告、会议与谈判用语。"},
+    7:{cefr:"B2 – C1", ielts:"6.5 – 7.0", bec:"BEC Vantage – Higher", exam:"BEC 中级 或 高级", tip:"接近 BEC 高级水平。可继续冲刺 Vantage，或直接挑战 BEC Higher。"},
+    8:{cefr:"C1 – C2", ielts:"7.0 – 8.0", bec:"BEC Higher", exam:"BEC 高级", tip:"已达到 BEC 高级（C1）水平。建议备考 BEC Higher，重点训练高级商务写作与复杂语境理解。"},
+    9:{cefr:"C2", ielts:"8.0 – 9.0", bec:"高于 BEC Higher", exam:"高于 BEC 高级", tip:"水平已超出 BEC 高级，建议以 C2 Proficiency 或专业商务英语深造为目标。"}
+  },
+  business: {
+    1:{cefr:"低于 B1", ielts:"低于 4.0", bec:"低于 BEC Preliminary", exam:"低于 BEC 初级", tip:"商务英语基础尚需巩固。建议先补充商务词汇与邮件表达，再备考 BEC 初级。"},
+    2:{cefr:"B1", ielts:"4.0 – 5.0", bec:"BEC Preliminary", exam:"BEC 初级", tip:"已达到 BEC 初级水平。可系统备考 BEC Preliminary，熟悉商务场景与常用搭配。"},
+    3:{cefr:"B1 – B2", ielts:"5.0 – 5.5", bec:"BEC Preliminary – Vantage", exam:"BEC 初级 或 中级", tip:"介于初级与中级之间。若想稳过，选择 BEC Preliminary；若听力阅读较强，可挑战 BEC Vantage。"},
+    4:{cefr:"B2", ielts:"5.5 – 6.5", bec:"BEC Vantage", exam:"BEC 中级", tip:"已达到 BEC 中级水平。建议备考 BEC Vantage，提升商务报告、会议与谈判用语。"},
+    5:{cefr:"B2 – C1", ielts:"6.5 – 7.0", bec:"BEC Vantage – Higher", exam:"BEC 中级 或 高级", tip:"接近 BEC 高级水平。可继续冲刺 Vantage，或直接挑战 BEC Higher。"},
+    6:{cefr:"C1", ielts:"7.0 – 8.0", bec:"BEC Higher", exam:"BEC 高级", tip:"已达到 BEC 高级水平。建议备考 BEC Higher，重点训练高级商务写作与复杂语境理解。"}
+  },
+  for_schools: {
+    1:{cefr:"Pre-A1", ielts:"—", exam:"Pre-A1 Starters", powerup:"当前适合 Power Up 0（PU0），可够一够 PU1", ketpetfce:"", tip:"建议从剑桥少儿英语 Starters 开始，使用 PU0 打好听说基础；完成后再进入 PU1。"},
+    2:{cefr:"A1", ielts:"—", exam:"A1 Movers", powerup:"当前适合 Power Up 1（PU1），可够一够 PU2", ketpetfce:"", tip:"建议备考 Movers，使用 PU1 系统学习；有把握后可挑战 PU2 / Flyers。"},
+    3:{cefr:"A1 – A2", ielts:"—", exam:"A1 Movers / A2 Flyers", powerup:"当前适合 PU1 – PU2，可够一够 PU2 – PU3", ketpetfce:"", tip:"已接近 A2 水平。可继续完成 Flyers（PU2），或开始接触 A2 Key for Schools。"},
+    4:{cefr:"A2", ielts:"3.5 – 4.0", exam:"A2 Key for Schools", powerup:"当前适合 Power Up 3（PU3），可够一够 PU4", ketpetfce:"✅ 已达到 KET 水平，建议备考 A2 Key for Schools", tip:"已达到 KET 青少版水平。建议系统备考 KET，使用 PU3 巩固；有把握后可进入 PU4 拓展。"},
+    5:{cefr:"A2 – B1", ielts:"4.0 – 4.5", exam:"A2 Key / B1 Preliminary for Schools", powerup:"当前适合 PU3 – PU4，可够一够 PU4 – PU5", ketpetfce:"✅ 可冲刺 KET，准备挑战 PET", tip:"处于 KET 与 PET 之间。可先使用 PU3–PU4 冲刺 KET，再逐步进入 PU5 备考 PET。"},
+    6:{cefr:"B1", ielts:"4.0 – 5.0", exam:"B1 Preliminary for Schools", powerup:"当前适合 Power Up 5（PU5），可够一够 PU6", ketpetfce:"✅ 已达到 PET 水平，建议备考 B1 Preliminary for Schools", tip:"已达到 PET 青少版水平。建议备考 PET，使用 PU5 提升阅读深度与写作能力；有把握后可挑战 PU6。"},
+    7:{cefr:"B1 – B2", ielts:"5.0 – 5.5", exam:"B1 Preliminary / B2 First for Schools", powerup:"当前适合 PU4 – PU5，可够一够 PU5 – PU6", ketpetfce:"✅ 可冲刺 PET，准备挑战 FCE", tip:"基础扎实，接近 FCE。可先用 PU5 冲刺 PET，再用 PU6 衔接 FCE for Schools。"},
+    8:{cefr:"B2", ielts:"5.5 – 6.5", exam:"B2 First for Schools", powerup:"PU5 – PU6 已覆盖，建议进入 FCE 专项备考", ketpetfce:"✅ 已达到 FCE 水平，建议备考 B2 First for Schools", tip:"已达到 FCE 青少版水平。Power Up 6 已对应 PET/B1 上限，建议转入 FCE 专项教材与真题训练。"},
+    9:{cefr:"B2 – C1", ielts:"6.5 – 7.0", exam:"B2 First / C1 Advanced", powerup:"PU6 已学完，建议进入 FCE / CAE 专项备考", ketpetfce:"✅ 可冲刺 FCE，准备挑战 CAE", tip:"水平优异。Power Up 系列已无法覆盖，建议直接使用 FCE/CAE 专项教材与真题。"},
+    10:{cefr:"C1", ielts:"7.0 – 8.0", exam:"C1 Advanced", powerup:"PU6 已学完，建议进入 CAE 专项备考", ketpetfce:"✅ 已达到 CAE 水平，建议备考 C1 Advanced", tip:"已达到 CAE 级别。建议脱离 Power Up，使用 CAE 专项教材与真题。"},
+    11:{cefr:"C1 – C2", ielts:"8.0 – 8.5", exam:"C1 Advanced / C2 Proficiency", powerup:"PU6 已学完，建议进入 CAE / CPE 专项备考", ketpetfce:"✅ 可冲刺 CAE，准备挑战 CPE", tip:"接近最高级水平。建议直接使用 CAE/CPE 专项教材与真题。"},
+    12:{cefr:"C2", ielts:"8.5 – 9.0", exam:"C2 Proficiency", powerup:"PU6 已学完，建议进入 CPE 专项备考", ketpetfce:"✅ 已达到 CPE 水平，建议备考 C2 Proficiency", tip:"水平顶尖。建议直接使用 CPE 专项教材与真题，冲击最高级别证书。"}
+  },
+  young_learners: {
+    1:{cefr:"Pre-A1", ielts:"—", exam:"Pre-A1 Starters", powerup:"当前适合 Power Up 0（PU0），可够一够 PU1", ketpetfce:"", tip:"处于起步阶段。建议继续通过游戏、歌曲和简单对话积累词汇，备考 Starters；学完 PU0 后可进入 PU1。"},
+    2:{cefr:"A1", ielts:"—", exam:"A1 Movers", powerup:"当前适合 Power Up 1（PU1），可够一够 PU2", ketpetfce:"", tip:"词汇与句型已有一定积累。建议备考 Movers，使用 PU1 系统学习；有把握后可挑战 PU2 / Flyers。"},
+    3:{cefr:"A2", ielts:"约 3.5 – 4.0", exam:"A2 Flyers / A2 Key for Schools", powerup:"当前适合 Power Up 2（PU2），可够一够 PU3（衔接 KET）", ketpetfce:"✅ 已达到 Flyers 水平，相当于 KET 入门水平", tip:"已达到 Flyers 水平，相当于 KET 入门水平。可继续备考 Flyers（PU2），或开始衔接 A2 Key for Schools（PU3）。"}
+  }
+};
+
+function adviceFor(key, bandNum){
+  const m = ADVICE[key] || {};
+  const a = m[bandNum] || {};
+  return {
+    cefr: a.cefr || "—",
+    ielts: a.ielts || "—",
+    bec: a.bec || "",
+    exam: a.exam || band[3],
+    powerup: a.powerup || "",
+    ketpetfce: a.ketpetfce || "",
+    tip: a.tip || "继续巩固当前水平，再向下一级别进阶。"
+  };
+}
+
+function renderAdvice(key, band){
+  const a = adviceFor(key, band[2]);
+  const isAdult = key==="general_english" || key==="business";
+  const isYoung = key==="young_learners";
+  const isSchools = key==="for_schools";
+
+  let items = `<div class="adv-item"><div class="k">CEFR 等级</div><div class="v">${escapeHtml(a.cefr)}</div></div>`;
+  if(a.ielts!=="—"){
+    items += `<div class="adv-item"><div class="k">雅思参考</div><div class="v">${escapeHtml(a.ielts)}</div></div>`;
+  }
+  if(isAdult && a.bec){
+    items += `<div class="adv-item"><div class="k">BEC 对应</div><div class="v">${escapeHtml(a.bec)}</div></div>`;
+  } else {
+    items += `<div class="adv-item"><div class="k">建议备考</div><div class="v">${escapeHtml(a.exam)}</div></div>`;
+  }
+  if((isYoung || isSchools) && a.powerup){
+    items += `<div class="adv-item" style="grid-column:1/-1"><div class="k">Power Up 教材建议</div><div class="v">${escapeHtml(a.powerup)}</div></div>`;
+  }
+
+  const badge = (isYoung || isSchools) && a.ketpetfce ? `<div style="margin-top:10px;padding:9px 12px;background:#fff7e6;border:1px solid #f5d491;border-radius:8px;color:#7a5210;font-size:13px">${escapeHtml(a.ketpetfce)}</div>` : "";
+
+  return `<div class="advice-card">
+    <div class="adv-tag">学习建议</div>
+    <div class="adv-title">${escapeHtml(isAdult ? a.bec : a.exam)}</div>
+    <div class="adv-sub">根据你的得分，当前水平最接近这一级别。建议以该考试为目标，制定下一阶段的学习计划。</div>
+    <div class="adv-grid">${items}</div>
+    ${badge}
+    <div class="adv-tip"><b>下一步：</b>${escapeHtml(a.tip)}</div>
+  </div>`;
+}
+
+
 
 const ORDER = ["general_english","for_schools","business","young_learners"];
 
@@ -738,7 +836,8 @@ function showResult(){
       <div class="lvtag">对应级别</div>
       <div class="lvname">${band[3]}</div>
       <div class="lvdesc">${band[4]}${band[2]?`（档位 Band ${band[2]}）`:""}</div>
-    </div>`;
+    </div>
+    ${renderAdvice(key, band)}`;
 
   if(wrongs.length){
     html+=`<div class="wronglist"><h3>错题解析（${wrongs.length} 题）</h3>`;
